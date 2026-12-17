@@ -1,0 +1,189 @@
+{
+  "scope": "深圳_低空经济",
+  "zero_local_table": true,
+  "smb_full": true,
+  "elapsed_sec": {
+    "total": 229.48
+  },
+  "queries_executed": 112,
+  "pages_deep_fetched": 6,
+  "discovered_count": 1000,
+  "excluded_count": 755,
+  "light_verified": 245,
+  "deep_verified": 60,
+  "discovered_sample": [
+    "深圳市飞控自动化设备有限公司",
+    "深圳市飞控科技有限公司",
+    "深圳智航无人机有限公司",
+    "全球鹰（深圳）无人机有限公司",
+    "深圳高端无人机有限公司",
+    "深圳市翼飞鸿天无人机科技有限公司",
+    "深圳市阿拉丁无人机有限公司",
+    "腾云航空科技(深圳)有限公司",
+    "深圳市吉田无人机航空科技有限公司",
+    "深圳天鹰兄弟无人机创新有限公司",
+    "深圳低空经济产业发展有限公司",
+    "深圳市天鹰无人机航拍有限公司",
+    "深圳市通航科技有限公司",
+    "深圳大疆无人机有限公司",
+    "深圳市道通智能航空技术股份有限公司",
+    "深圳凌悦航空科技有限公司",
+    "桓宇（深圳）无人机航空有限公司",
+    "深圳中科大智无人机技术有限公司",
+    "恒利无人机（深圳）有限公司",
+    "深圳市中天控航空科技有限公司",
+    "深圳市安特狗航天航空科技有限公司",
+    "深圳蓝大宏宙航空科技有限公司",
+    "深圳赛广航拍设备有限公司",
+    "深圳市明澜低空经济产业服务有限公司",
+    "深圳飞控通航技术有限公司"
+  ],
+  "policy_leads_count": 20,
+  "policy_leads_sample": [
+    {
+      "title": "2025年深圳市专精特新中小企业名单",
+      "url": "https://www.sz.gov.cn/attachment/1/1671/1671112/12595050.pdf",
+      "snippet": "2025年深圳市专精特新中小企业名单"
+    },
+    {
+      "title": "深圳市2026年第四批入库科技型中小企业名单",
+      "url": "http://www.chinatorch.gov.cn/zxqyfw/szs/202610/9109564626fd4f85996c7553e2d847e8/files/64e897a5074d4eadad9376c67a23e24b.pdf",
+      "snippet": "深圳市2026年第四批入库科技型中小企业名单"
+    },
+    {
+      "title": "深圳市2026年第二批入库科技型中小企业名单",
+      "url": "http://www.chinatorch.gov.cn/zxqyfw/szs/202609/cca6e4b170e447f8817529f71d2b6150/files/c7fbbcce704b4a1490840329a0b0ef7b.pdf",
+      "snippet": "深圳市2026年第二批入库科技型中小企业名单"
+    },
+    {
+      "title": "复核通过的2022年深圳市专精特新中小企业名单",
+      "url": "https://www.sz.gov.cn/attachment/1/1671/1671113/12595050.pdf",
+      "snippet": "附件2 复核通过的2022年深圳市专精特新中小企业名单"
+    },
+    {
+      "title": "第十一届“创客中国”深圳市中小企业创新创业大赛 暨“专精特新”企业创新...",
+      "url": "https://zxqyj.sz.gov.cn/attachment/1/1746/1746733/12971905.pdf",
+      "snippet": "第十一届“创客中国”深圳市中小企业创新创业大赛 暨“专精特新”企业创新创业大赛获奖名单"
+    }
+  ],
+  "channel_stats": {
+    "gov_roster": {
+      "queries": 5,
+      "hits": 21,
+      "new_companies": 4016,
+      "blocked": 0
+    },
+    "product_longtail": {
+      "queries": 59,
+      "hits": 720,
+      "new_companies": 66,
+      "blocked": 7
+    },
+    "credit_snippet": {
+      "queries": 32,
+      "hits": 358,
+      "new_companies": 32,
+      "blocked": 6
+    },
+    "association_expo": {
+      "queries": 3,
+      "hits": 58,
+      "new_companies": 15,
+      "blocked": 0
+    },
+    "tender": {
+      "queries": 5,
+      "hits": 87,
+      "new_companies": 27,
+      "blocked": 0
+    },
+    "jobs": {
+      "queries": 4,
+      "hits": 83,
+      "new_companies": 28,
+      "blocked": 0
+    },
+    "patent": {
+      "queries": 4,
+      "hits": 82,
+      "new_companies": 24,
+      "blocked": 0
+    }
+  },
+  "size_distribution": {
+    "unknown": 219,
+    "micro": 20,
+    "small": 1,
+    "large": 5
+  },
+  "relevance_distribution": {
+    "core": 148,
+    "related": 97,
+    "excluded": 3943
+  },
+  "snowball_terms": [
+    "全球鹰无人机",
+    "飞鸿天无人机",
+    "无人机航空",
+    "无人机航拍",
+    "飞控自动化",
+    "阿拉丁无人机",
+    "腾云航空科技",
+    "全球鹰",
+    "航空",
+    "设备",
+    "创光科无人机",
+    "科大智无人机"
+  ],
+  "engine_health": {
+    "11467.com": {
+      "circuit_open": true,
+      "remaining_sec": 792.3,
+      "reason": "http_429",
+      "fails": 1
+    },
+    "bing": {
+      "circuit_open": false,
+      "remaining_sec": 0.0,
+      "reason": "",
+      "fails": 0
+    },
+    "ddgs": {
+      "circuit_open": false,
+      "remaining_sec": 0.0,
+      "reason": "",
+      "fails": 0
+    },
+    "so360": {
+      "circuit_open": true,
+      "remaining_sec": 683.5,
+      "reason": "captcha_redirect",
+      "fails": 1
+    }
+  },
+  "overall_state_distribution": {
+    "T": 6,
+    "F": 0,
+    "BOT": 226,
+    "TOP": 13
+  },
+  "query_log_path": "C:\\Users\\LYRX\\Desktop\\Huawei_ICT_EvoAsset_Workspace\\industry_graph_mcp_v2\\demo_outputs_live_sz_smb\\runs\\query_log.jsonl",
+  "csv": "C:\\Users\\LYRX\\Desktop\\Huawei_ICT_EvoAsset_Workspace\\industry_graph_mcp_v2\\demo_outputs_live_sz_smb\\深圳_低空经济_公网实采台账.csv",
+  "reports": {
+    "tog": "C:\\Users\\LYRX\\Desktop\\Huawei_ICT_EvoAsset_Workspace\\industry_graph_mcp_v2\\demo_outputs_live_sz_smb\\REPORT_ToG_政务调研版.md",
+    "tob": "C:\\Users\\LYRX\\Desktop\\Huawei_ICT_EvoAsset_Workspace\\industry_graph_mcp_v2\\demo_outputs_live_sz_smb\\REPORT_ToB_商业背调版.md",
+    "academic": "C:\\Users\\LYRX\\Desktop\\Huawei_ICT_EvoAsset_Workspace\\industry_graph_mcp_v2\\demo_outputs_live_sz_smb\\REPORT_Academic_哲科实证版.md"
+  },
+  "dashboard_html": "C:\\Users\\LYRX\\Desktop\\Huawei_ICT_EvoAsset_Workspace\\industry_graph_mcp_v2\\demo_outputs_live_sz_smb\\nexus_dashboard.html",
+  "quantitative_summary": {
+    "total_companies": 245,
+    "total_nodes": 280,
+    "total_edges": 353,
+    "evidence_entries": 2513,
+    "mean_confidence": 0.093,
+    "verified_t_ratio_pct": 2.45,
+    "unknown_bot_ratio_pct": 92.24,
+    "conflict_top_ratio_pct": 5.31,
+    "risk_f_ratio_pct": 0.0
+  }
+}

@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>产图智鉴 · IndustryGraph-Nexus v2.1 — 多社区星团产业知识图谱</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --panel-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --accent-border: #5eead4;
+      --blue: #0f766e;
+      --cyan: #14b8a6;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --slate: #64748b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: baseline; gap: 12px; }
+    .brand h1 { margin: 0; font-size: 16.5px; font-weight: 700; letter-spacing: 0.2px; color: var(--text); }
+    .brand .sub { font-size: 12px; color: #475569; }
+    .hdr-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .refresh-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .refresh-pill:hover { background: #ccfbf1; }
+    .mode-tabs { display: flex; gap: 6px; }
+    .mode-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: var(--panel-2);
+      color: #475569;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      border-color: #0f766e;
+      color: #ffffff;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: 2.2fr repeat(4, 1fr);
+      gap: 10px;
+      padding: 10px 20px;
+      background: var(--panel-2);
+      border-bottom: 1px solid var(--border);
+    }
+    .scenario-banner {
+      background: linear-gradient(135deg, #f0fdfa, #f8fafc);
+      border: 1px solid #99f6e4;
+      border-radius: 10px;
+      padding: 8px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .scenario-banner .sb-title { font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 3px; }
+    .scenario-banner .sb-desc { font-size: 11.5px; color: #334155; line-height: 1.45; }
+    .kpi-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .kpi-label { font-size: 11px; color: var(--muted); }
+    .kpi-val { font-size: 19px; font-weight: 700; margin: 2px 0; color: var(--text); }
+    .kpi-sub { font-size: 11px; color: var(--muted); }
+    .workspace {
+      display: grid;
+      grid-template-columns: 290px 1fr 370px;
+      flex: 1;
+      min-height: 0;
+    }
+    .sidebar {
+      border-right: 1px solid var(--border);
+      background: var(--panel-2);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .side-controls { padding: 10px 12px; border-bottom: 1px solid var(--border); background: var(--panel); }
+    .side-controls input {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: var(--panel);
+      color: var(--text);
+      font-size: 12px;
+      margin-bottom: 8px;
+      outline: none;
+    }
+    .side-controls input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.12); }
+    .filter-pills { display: flex; gap: 5px; flex-wrap: wrap; }
+    .pill {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: var(--panel);
+      color: #475569;
+      cursor: pointer;
+    }
+    .pill.active { border-color: var(--accent); background: var(--accent); color: #ffffff; }
+    .roster { flex: 1; overflow-y: auto; padding: 8px; }
+    .roster::-webkit-scrollbar, .insp-body::-webkit-scrollbar { width: 6px; height: 6px; }
+    .roster::-webkit-scrollbar-thumb, .insp-body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    .roster::-webkit-scrollbar-track, .insp-body::-webkit-scrollbar-track { background: transparent; }
+    .comp-item {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      margin-bottom: 6px;
+      background: var(--panel);
+    }
+    .comp-item:hover, .comp-item.active {
+      background: var(--accent-soft);
+      border-color: #14b8a6;
+      box-shadow: 0 1px 3px rgba(15, 118, 110, 0.1);
+    }
+    .comp-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .comp-name { font-size: 12.5px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .comp-meta { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .b-T { background: #ecfdf5; color: #047857; border: 1px solid #34d399; }
+    .b-BOT { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .b-TOP { background: #fffbeb; color: #b45309; border: 1px solid #f59e0b; }
+    .b-F { background: #fef2f2; color: #b91c1c; border: 1px solid #f87171; }
+    /* Clean bright white academic graph canvas matching reference style */
+    .canvas-stage {
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      user-select: none;
+    }
+    #kgSvg { width: 100%; height: 100%; display: block; cursor: grab; }
+    .tree-toolbar {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      pointer-events: none;
+    }
+    .tb-group {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 5px 8px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      pointer-events: auto;
+    }
+    .tb-btn {
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tb-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .tb-btn.active { border-color: #14b8a6; background: var(--accent-soft); color: var(--accent); }
+    .legend {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      color: #334155;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      pointer-events: none;
+    }
+    .leg-item { display: flex; align-items: center; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; border: 1px solid rgba(15,23,42,0.2); }
+    .inspector {
+      border-left: 1px solid var(--border);
+      background: var(--panel-2);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .insp-head { padding: 12px 14px; border-bottom: 1px solid var(--border); background: var(--panel); }
+    .insp-head h2 { margin: 0 0 4px; font-size: 15px; color: var(--text); }
+    .insp-body { flex: 1; overflow-y: auto; padding: 10px 14px; }
+    .ev-row {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+    .ev-row.is-TOP { border-color: #fbbf24; background: #fffbeb; }
+    .ev-row.is-F { border-color: #f87171; background: #fef2f2; }
+    .ev-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .ev-field { font-size: 11px; font-weight: 700; color: var(--accent); }
+    .ev-val { font-size: 12px; font-weight: 600; color: var(--text); word-break: break-all; }
+    .ev-reason { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+    .ev-claim {
+      margin-top: 5px;
+      padding: 5px 7px;
+      border-radius: 6px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      font-size: 10.5px;
+      color: #334155;
+      line-height: 1.4;
+    }
+    .ev-claim a { color: var(--accent); text-decoration: none; }
+    .ev-claim a:hover { text-decoration: underline; }
+    .kg-node { cursor: pointer; }
+    .kg-node circle.core { transition: stroke-width 0.12s ease; }
+    .kg-node:hover circle.core { stroke: #0f172a; stroke-width: 2.2; }
+    /* Modal for Auto Refresh Settings */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.42);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 99;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 520px;
+      max-width: 94vw;
+      background: var(--panel);
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16);
+    }
+    .modal h3 { margin: 0 0 8px; font-size: 16px; color: var(--text); }
+    .modal p { margin: 0 0 12px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .preset-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .preset-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: var(--panel-2);
+      color: #334155;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .preset-btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: 700; }
+    .custom-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 12px; color: #334155; }
+    .custom-row input {
+      width: 110px;
+      padding: 6px 9px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: var(--panel);
+      color: var(--text);
+      font-size: 12.5px;
+    }
+    .cmd-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      color: var(--accent);
+      word-break: break-all;
+      margin: 6px 0 12px;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    /* Wide Industry Insight Report Modal */
+    .insight-modal {
+      width: 920px;
+      max-width: 95vw;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .insight-hdr {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .insight-body {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 6px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--text);
+    }
+    .insight-body::-webkit-scrollbar { width: 6px; }
+    .insight-body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    .insight-sec {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .insight-sec h4 {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .insight-sec ul, .insight-sec ol { margin: 4px 0 0 18px; padding: 0; }
+    .insight-sec li { margin-bottom: 5px; }
+    .insight-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .insight-table th, .insight-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .insight-table th { background: #f1f5f9; color: #334155; font-weight: 700; }
+    .insight-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 780px) { .insight-grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>产图智鉴 · IndustryGraph-Nexus v2.1</h1>
+      <span class="sub" id="scopeLabel">加载数据中…</span>
+    </div>
+    <div class="hdr-right">
+      <button class="refresh-pill" id="insightBtn" onclick="openInsightModal()">📑 产业深度研报</button>
+      <button class="refresh-pill" id="refreshBtn" onclick="openRefreshModal()">⏱️ 自动更新: 加载中…</button>
+      <div class="mode-tabs">
+        <button class="mode-btn active" data-mode="tog" onclick="setScenario('tog')">🏛️ ToG 政务</button>
+        <button class="mode-btn" data-mode="tob" onclick="setScenario('tob')">🏢 ToB 商业</button>
+        <button class="mode-btn" data-mode="academic" onclick="setScenario('academic')">🎓 哲科实证</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="kpi-strip">
+    <div class="scenario-banner">
+      <div class="sb-title" id="sbTitle">ToG 政务与街道/民政精准调研模式</div>
+      <div class="sb-desc" id="sbDesc">多社区星团力导向产业知识图谱：上游/中游/下游社区中心放射扩展领域、场景、企业与共享实体网络。</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">纳管企业 & 强印证率 (T)</div>
+      <div class="kpi-val" id="k1Val">—</div>
+      <div class="kpi-sub" id="k1Sub">—</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">赛道集中度 HHI / CR3</div>
+      <div class="kpi-val" id="k2Val">—</div>
+      <div class="kpi-sub" id="k2Sub">—</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">产业链结构 & 空间基尼</div>
+      <div class="kpi-val" id="k3Val">—</div>
+      <div class="kpi-sub" id="k3Sub">—</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">冲突预警 (TOP) & 风险 (F)</div>
+      <div class="kpi-val" id="k4Val">—</div>
+      <div class="kpi-sub" id="k4Sub">—</div>
+    </div>
+  </section>
+
+  <div class="workspace">
+    <aside class="sidebar">
+      <div class="side-controls">
+        <input id="searchBox" placeholder="搜索企业 / 领域 / 应用场景 / 区县…" oninput="renderRoster()" />
+        <div class="filter-pills">
+          <button class="pill active" data-st="ALL" onclick="setFilter('ALL')">全部</button>
+          <button class="pill" data-st="T" onclick="setFilter('T')">T 强印证</button>
+          <button class="pill" data-st="TOP" onclick="setFilter('TOP')">TOP 冲突</button>
+          <button class="pill" data-st="F" onclick="setFilter('F')">F 风险</button>
+          <button class="pill" data-st="BOT" onclick="setFilter('BOT')">BOT 待核</button>
+        </div>
+      </div>
+      <div class="roster" id="roster"></div>
+    </aside>
+
+    <main class="canvas-stage" id="canvasStage">
+      <svg id="kgSvg"></svg>
+      <div class="tree-toolbar">
+        <div class="tb-group">
+          <button class="tb-btn" onclick="expandToLevel(1)">仅看上中下游</button>
+          <button class="tb-btn" onclick="expandToLevel(2)">展开至领域</button>
+          <button class="tb-btn" onclick="applyDemoClusters(); rebuildAndLayout(); fitView();">默认多星团图谱</button>
+          <button class="tb-btn active" id="crossBtn" onclick="toggleCrossEdges()">跨分支共享关联: 开</button>
+          <button class="tb-btn" onclick="STATE.manualPos={}; rebuildAndLayout(); fitView();">重新布局</button>
+          <button class="tb-btn" onclick="fitView()">适应视图</button>
+          <button class="tb-btn" onclick="zoomBy(1.18)">放大 +</button>
+          <button class="tb-btn" onclick="zoomBy(0.84)">缩小 -</button>
+        </div>
+        <div class="tb-group" style="font-size:11px;color:#475569;align-items:center;">
+          单击节点放射展开 · 拖拽节点调整力导向网络
+        </div>
+      </div>
+      <div class="legend">
+        <div class="leg-item"><span class="dot" style="background:#58d1a8"></span>上游星团</div>
+        <div class="leg-item"><span class="dot" style="background:#e0a33b"></span>中游星团</div>
+        <div class="leg-item"><span class="dot" style="background:#c85a77"></span>下游星团</div>
+        <div class="leg-item"><span class="dot" style="background:#9b26c8"></span>待核验(BOT)星团</div>
+        <div class="leg-item"><span class="dot" style="background:#ecd84b"></span>共享实体(区县/招标/专利)</div>
+        <div class="leg-item"><span class="dot" style="background:#ef4444"></span>风险实体</div>
+      </div>
+    </main>
+
+    <aside class="inspector">
+      <div class="insp-head">
+        <h2 id="inspTitle">点击星团中的企业节点</h2>
+        <div class="comp-meta" id="inspSub">查看 Belnap 四值交叉印证账本、应用场景与来源 URL</div>
+      </div>
+      <div class="insp-body" id="inspBody">
+        <div class="comp-meta">点击任意星团枢纽即可放射状展开下一层级（领域 → 应用场景 → 企业 → 共享实体）。</div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Auto Refresh Schedule Modal -->
+  <div class="modal-backdrop" id="refreshModal" onclick="if(event.target===this) closeRefreshModal()">
+    <div class="modal">
+      <h3>⏱️ 自动重新爬取周期设置（默认：半个月 / 15 天）</h3>
+      <p>可选择预设周期或自定义更新天数；若未输入，系统自动默认按 <b>15 天（半个月）</b>执行全量刷新与图谱重建。</p>
+      <div class="preset-row">
+        <button class="preset-btn" data-days="7" onclick="pickPreset(7, 'weekly')">每周 (7天)</button>
+        <button class="preset-btn" data-days="15" onclick="pickPreset(15, 'half_month')">半个月 (15天·默认)</button>
+        <button class="preset-btn" data-days="30" onclick="pickPreset(30, 'monthly')">每月 (30天)</button>
+        <button class="preset-btn" data-days="0" onclick="pickPreset(0, 'paused')">暂停自动更新</button>
+      </div>
+      <div class="custom-row">
+        <label for="customDaysInput">自定义间隔（天）：</label>
+        <input id="customDaysInput" type="number" min="0.1" step="0.5" placeholder="留空默认15" oninput="onCustomDaysInput()" />
+        <span id="nextRunPreview" style="color:#0f766e;font-weight:600;">下次重爬：—</span>
+      </div>
+      <div style="font-size:11.5px;color:#475569;">1) MCP 工具调用（Claude / Codex / 豆包 / Kimi 对话框直接下发）：</div>
+      <div class="cmd-box" id="mcpCmdBox"></div>
+      <div style="font-size:11.5px;color:#475569;">2) 本机 PowerShell 命令行一键写入调度：</div>
+      <div class="cmd-box" id="cliCmdBox"></div>
+      <div class="modal-actions">
+        <button class="tb-btn" onclick="copyCliCmd()">复制 CLI 命令</button>
+        <button class="tb-btn" style="border-color:#0f766e;background:#0f766e;color:#fff;" onclick="saveLocalRefreshChoice()">应用并关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Industry Insight Report Modal -->
+  <div class="modal-backdrop" id="insightModal" onclick="if(event.target===this) closeInsightModal()">
+    <div class="modal insight-modal">
+      <div class="insight-hdr">
+        <div>
+          <h3 id="insightTitle" style="margin:0 0 4px;">📑 机构级产业深度洞察研报</h3>
+          <p id="insightSub" style="margin:0;font-size:11.5px;color:#64748b;">融合定量格局、因果痛点链、应用场景矩阵、区域集群与 Belnap 四值核验边界</p>
+        </div>
+        <button class="tb-btn" onclick="closeInsightModal()">✕ 关闭</button>
+      </div>
+      <div class="insight-body" id="insightBody">
+        <div style="color:#64748b;">正在加载研报洞察包…</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const EMBEDDED_PAYLOAD = /*__EMBEDDED_PAYLOAD__*/null;
+
+    // Multi-community starburst palette matching academic reference visual
+    const CLUSTER_COLORS = {
+      '上游':   { fill: '#58d1a8', stroke: '#2f9674' },
+      '中游':   { fill: '#e0a33b', stroke: '#b07618' },
+      '下游':   { fill: '#c85a77', stroke: '#973650' },
+      'BOT':    { fill: '#9b26c8', stroke: '#6c168d' },
+      'SHARED': { fill: '#ecd84b', stroke: '#bba51e' },
+      'RISK':   { fill: '#ef4444', stroke: '#b91c1c' },
+      'ROOT':   { fill: '#475569', stroke: '#1e293b' }
+    };
+
+    const COMMUNITY_ANCHORS = {
+      '上游':   { x: -420, y: -240 },
+      '中游':   { x:  260, y: -310 },
+      '下游':   { x: -200, y:  250 },
+      'BOT':    { x:  220, y:  320 },
+      'SHARED': { x:  660, y:   40 },
+      'ROOT':   { x:  -95, y:  -20 }
+    };
+
+    let STATE = {
+      mode: 'tog',
+      filter: 'ALL',
+      selected: null,
+      payload: null,
+      tree: null,
+      expanded: new Set(),
+      pageLimit: {},
+      showCrossEdges: true,
+      manualPos: {},
+      lastLayout: null,
+      viewX: 460,
+      viewY: 360,
+      zoom: 0.9,
+      refreshCfg: { interval_days: 15, preset: 'half_month', enabled: true, last_run_str: '', next_run_str: '' }
+    };
+
+    const SCENARIO_TEXT = {
+      tog: {
+        title: '🏛️ ToG 政务与街道/民政精准调研模式',
+        desc: '多社区星团力导向产业图谱：翠绿(上游) / 琥珀金(中游) / 玫红(下游) / 紫罗兰(待核BOT) / 明黄(共享区县与专利)。'
+      },
+      tob: {
+        title: '🏢 ToB / OBC 商业情报与供应链风控背调模式',
+        desc: '按产业链星团定位供应链标的，追踪跨社区共享招投标、专利桥梁连边与 TOP/F 预警实体。'
+      },
+      academic: {
+        title: '🎓 哲科/社科高校实验室定量实证模式',
+        desc: '坚持 Belnap 四值不幻觉口径（单源/缺失标BOT），社区拓扑星团与跨区县网络助力结构洞与集聚分析。'
+      }
+    };
+
+    const FIELD_CN = {
+      credit_code: '统一社会信用代码', legal_person: '法定代表人', establish_date: '成立日期',
+      registered_capital_wan: '注册资本(万)', district: '所属区县', street: '街道/园区',
+      address: '注册地址', phone: '联系电话', core_tech: '核心技术/产品',
+      sub_industry: '细分领域', industry_chain: '产业链环节', application_scenario: '应用场景',
+      size_class: '企业规模(推断)', patents: '专利情况', qualifications: '资质标签',
+      honors: '所获荣誉', risk: '司法/合规风险'
+    };
+
+    async function bootstrap() {
+      if (EMBEDDED_PAYLOAD) {
+        STATE.payload = EMBEDDED_PAYLOAD;
+      } else {
+        const [gRes, qRes] = await Promise.all([fetch('./graph_data.json'), fetch('./quantitative_metrics.json')]);
+        const g = await gRes.json();
+        const q = await qRes.json();
+        STATE.payload = { meta: { scope: g.scope || 'local', refresh_schedule: null }, graph: g, quantitative: q, tree: g.hierarchy_tree };
+      }
+      STATE.tree = STATE.payload.tree || STATE.payload.graph.hierarchy_tree;
+      initRefreshState();
+      applyDemoClusters();
+      initView();
+    }
+
+    function applyDemoClusters() {
+      // Create a vibrant 5-community starburst view (~45-65 nodes, zero clutter):
+      // Expand L0 -> 上游 / 中游 / 下游 / BOT;
+      // Expand 上游, 中游, 下游 down to Domains, Scenarios & representative Companies;
+      // Keep massive 待核验(BOT) at L2 Domain star cluster so user expands on demand!
+      STATE.expanded.clear();
+      STATE.manualPos = {};
+      if (!STATE.tree) return;
+      STATE.expanded.add(STATE.tree.id);
+      const l1List = STATE.tree.children || [];
+      l1List.forEach(stage => {
+        STATE.expanded.add(stage.id);
+        const isBot = String(stage.name).includes('BOT');
+        if (isBot) return; // BOT expands L1 -> L2 domain starburst cleanly
+        (stage.children || []).forEach((dom, dIdx) => {
+          STATE.expanded.add(dom.id);
+          // Expand top 2 scenarios per domain cleanly so star clusters flourish nicely without crowding
+          (dom.children || []).slice(0, 2).forEach(scen => {
+            if ((scen.children || []).length > 0 && (scen.children || []).length <= 15) {
+              STATE.expanded.add(scen.id);
+              if (!STATE.selected && scen.children[0]) STATE.selected = scen.children[0].name;
+            }
+          });
+        });
+      });
+      if (!STATE.selected) {
+        const firstComp = (STATE.payload.quantitative.companies_ranked || [])[0];
+        if (firstComp) STATE.selected = firstComp.name;
+      }
+    }
+
+    function initRefreshState() {
+      const m = (STATE.payload.meta || {});
+      const scope = m.scope || STATE.payload.quantitative.scope || 'default';
+      const srv = m.refresh_schedule || { interval_days: 15, preset: 'half_month', enabled: true, next_run_str: '' };
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem('igraph_refresh_' + scope) || 'null'); } catch {}
+      STATE.refreshCfg = saved || {
+        interval_days: srv.interval_days || 15,
+        preset: srv.preset || 'half_month',
+        enabled: srv.enabled !== false,
+        last_run_str: srv.last_run_str || m.generated_at || '',
+        next_run_str: srv.next_run_str || ''
+      };
+      updateRefreshPill();
+    }
+
+    function computeNextRunStr(days, enabled) {
+      if (!enabled || !days || days <= 0) return '已暂停';
+      const dt = new Date(Date.now() + days * 86400 * 1000);
+      const pad = n => String(n).padStart(2, '0');
+      return `${dt.getFullYear()}-${pad(dt.getMonth()+1)}-${pad(dt.getDate())} ${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
+    }
+
+    function updateRefreshPill() {
+      const c = STATE.refreshCfg;
+      const btn = document.getElementById('refreshBtn');
+      if (!c.enabled || !c.interval_days || c.interval_days <= 0) {
+        btn.textContent = '⏱️ 自动更新: 已暂停（点击设置）';
+      } else {
+        const isDef = Math.abs(c.interval_days - 15) < 1e-6;
+        const lbl = isDef ? '每 15 天(半个月·默认)' : `每 ${c.interval_days} 天`;
+        const nxt = c.next_run_str || computeNextRunStr(c.interval_days, true);
+        btn.textContent = `⏱️ 自动更新: ${lbl} · 下次 ${nxt.slice(0, 10)}`;
+      }
+    }
+
+    function initView() {
+      const { meta, quantitative, graph } = STATE.payload;
+      document.getElementById('scopeLabel').textContent =
+        `调研域: ${meta.scope || quantitative.scope} | ${graph.nodes.length} 节点 · ${graph.edges.length} 边 · ${quantitative.summary.evidence_entries} 证据`;
+      setScenario('tog');
+      renderRoster();
+      rebuildAndLayout();
+      fitView();
+      if (STATE.selected) showCompanyDrawer(STATE.selected);
+    }
+
+    function setScenario(mode) {
+      STATE.mode = mode;
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+      document.getElementById('sbTitle').textContent = SCENARIO_TEXT[mode].title;
+      document.getElementById('sbDesc').textContent = SCENARIO_TEXT[mode].desc;
+      const q = STATE.payload.quantitative;
+      const s = q.summary, c = q.concentration, sc = q.supply_chain;
+      document.getElementById('k1Val').textContent = `${s.total_companies} 家 / T ${s.verified_t_ratio_pct}%`;
+      document.getElementById('k1Sub').textContent = `BOT待核 ${s.unknown_bot_ratio_pct}% · 均信度 ${s.mean_confidence}`;
+      document.getElementById('k2Val').textContent = `HHI ${c.sub_industry_hhi}`;
+      document.getElementById('k2Sub').textContent = `${c.sub_industry_regime} · CR3 ${c.sub_industry_cr3_pct}%`;
+      document.getElementById('k3Val').textContent = `上${sc.upstream}/中${sc.midstream}/下${sc.downstream}`;
+      document.getElementById('k3Sub').textContent = `空间Gini ${c.spatial_gini} · ${sc.bottleneck_hint.slice(0, 14)}`;
+      document.getElementById('k4Val').textContent = `TOP ${q.conflict_alerts.length} / F ${q.risk_alerts.length}`;
+      document.getElementById('k4Sub').textContent = `${s.evidence_entries} 条字段证据全留痕`;
+    }
+
+    function setFilter(st) {
+      STATE.filter = st;
+      document.querySelectorAll('.pill').forEach(p => p.classList.toggle('active', p.dataset.st === st));
+      renderRoster();
+    }
+
+    function renderRoster() {
+      const kw = (document.getElementById('searchBox').value || '').trim().toLowerCase();
+      const rows = (STATE.payload.quantitative.companies_ranked || []).filter(r => {
+        if (STATE.filter !== 'ALL' && r.overall_state !== STATE.filter) return false;
+        if (!kw) return true;
+        return (r.name + r.sub_industry + r.district + r.industry_chain).toLowerCase().includes(kw);
+      });
+      document.getElementById('roster').innerHTML = rows.map(r => `
+        <div class="comp-item ${STATE.selected === r.name ? 'active' : ''}" onclick="selectCompanyAndFocus('${r.name.replace(/'/g, "\\'")}')">
+          <div class="comp-top">
+            <span class="comp-name" title="${r.name}">${r.name}</span>
+            <span class="badge b-${r.overall_state}">${r.overall_state}</span>
+          </div>
+          <div class="comp-meta">${r.district} · ${r.sub_industry} · 已核${r.verified_fields}项</div>
+        </div>
+      `).join('');
+    }
+
+    function expandToLevel(maxLevel) {
+      STATE.expanded.clear();
+      STATE.manualPos = {};
+      function walk(nd) {
+        if (!nd) return;
+        if ((nd.level || 0) < maxLevel && (nd.children || []).length) {
+          STATE.expanded.add(nd.id);
+          nd.children.forEach(walk);
+        }
+      }
+      walk(STATE.tree);
+      rebuildAndLayout();
+      fitView();
+    }
+
+    function toggleCrossEdges() {
+      STATE.showCrossEdges = !STATE.showCrossEdges;
+      const btn = document.getElementById('crossBtn');
+      btn.classList.toggle('active', STATE.showCrossEdges);
+      btn.textContent = `跨分支共享关联: ${STATE.showCrossEdges ? '开' : '关'}`;
+      rebuildAndLayout();
+    }
+
+    function findPathToCompany(node, name, path) {
+      if (!node) return null;
+      const cur = path.concat([node]);
+      if (node.kind === 'Company' && node.name === name) return cur;
+      for (const ch of (node.children || [])) {
+        const res = findPathToCompany(ch, name, cur);
+        if (res) return res;
+      }
+      return null;
+    }
+
+    function selectCompanyAndFocus(name) {
+      STATE.selected = name;
+      const path = findPathToCompany(STATE.tree, name, []);
+      if (path) {
+        path.forEach((nd, i) => {
+          if (i < path.length - 1) STATE.expanded.add(nd.id);
+          if (nd.kind === 'ApplicationScenario' && i + 1 < path.length) {
+            const idx = (nd.children || []).findIndex(c => c.id === path[i + 1].id);
+            if (idx >= 0) {
+              const curLim = STATE.pageLimit[nd.id] || 12;
+              if (idx >= curLim) STATE.pageLimit[nd.id] = Math.ceil((idx + 1) / 12) * 12;
+            }
+          }
+        });
+      }
+      renderRoster();
+      rebuildAndLayout();
+      showCompanyDrawer(name);
+      const target = STATE.lastLayout && STATE.lastLayout.byId[name];
+      if (target) {
+        const rect = document.getElementById('canvasStage').getBoundingClientRect();
+        STATE.viewX = rect.width * 0.5 - target.x * STATE.zoom;
+        STATE.viewY = rect.height * 0.5 - target.y * STATE.zoom;
+        applyTransform();
+      }
+    }
+
+    function showCompanyDrawer(name) {
+      const ledger = (STATE.payload.graph.evidence_ledger || []).filter(e => e.entity_id === name);
+      const comp = (STATE.payload.quantitative.companies_ranked || []).find(r => r.name === name);
+      document.getElementById('inspTitle').textContent = name;
+      document.getElementById('inspSub').textContent = comp
+        ? `综合状态: ${comp.overall_state} · 置信度 ${comp.confidence} · 已核验 ${comp.verified_fields} 项 · 冲突 ${comp.conflict_fields} 项`
+        : '实体节点';
+      const body = document.getElementById('inspBody');
+      if (!ledger.length) {
+        body.innerHTML = '<div class="comp-meta">该节点暂无字段级交叉印证记录。</div>';
+        return;
+      }
+      const order = { TOP: 0, F: 1, T: 2, BOT: 3 };
+      ledger.sort((a, b) => (order[a.epistemic_state] ?? 9) - (order[b.epistemic_state] ?? 9));
+      body.innerHTML = ledger.map(ev => {
+        const claimsHtml = (ev.claims || []).slice(0, 4).map(c => `
+          <div class="ev-claim">
+            <b>[${c.agent_id}]</b> (${c.source_type}, 权重${c.authority_weight}): ${c.value}<br/>
+            <span style="color:#64748b">${(c.excerpt || '').slice(0, 90)}</span>
+            ${c.url ? `<br/><a href="${c.url}" target="_blank">${c.url.slice(0, 52)}</a>` : ''}
+          </div>
+        `).join('');
+        return `
+          <div class="ev-row is-${ev.epistemic_state}">
+            <div class="ev-top">
+              <span class="ev-field">${FIELD_CN[ev.field_name] || ev.field_name}</span>
+              <span class="badge b-${ev.epistemic_state}">${ev.epistemic_state} (${ev.confidence})</span>
+            </div>
+            <div class="ev-val">${ev.canonical_value || '（暂无有效证据，维持未知 BOT）'}</div>
+            <div class="ev-reason">${ev.reason}</div>
+            ${claimsHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getVisibleHierarchyChildren(nd) {
+      if ((nd.level || 0) >= 4) return [];
+      if (!STATE.expanded.has(nd.id)) return [];
+      const ch = nd.children || [];
+      if (nd.kind === 'ApplicationScenario' && ch.length > 12) {
+        const lim = STATE.pageLimit[nd.id] || 12;
+        if (ch.length > lim) {
+          const slice = ch.slice(0, lim);
+          slice.push({
+            id: `more::${nd.id}`,
+            parentId: nd.id,
+            name: `+更多(${ch.length - lim})`,
+            kind: 'ShowMore',
+            level: 4,
+            children: []
+          });
+          return slice;
+        }
+      }
+      return ch;
+    }
+
+    function communityOfStage(stageName) {
+      if (stageName === '上游') return '上游';
+      if (stageName === '中游') return '中游';
+      if (stageName === '下游') return '下游';
+      return 'BOT';
+    }
+
+    function buildVisibleGraph() {
+      const nodes = [];
+      const edges = [];
+      const byId = {};
+      const visibleCompanies = [];
+      const prevPos = STATE.lastLayout ? STATE.lastLayout.byId : {};
+
+      function walk(nd, communityKey, parentEntry) {
+        const lvl = nd.level || 0;
+        let comm = communityKey;
+        if (lvl === 0) comm = 'ROOT';
+        else if (lvl === 1) comm = communityOfStage(nd.name);
+
+        const r = lvl === 0 ? 15 : (lvl === 1 ? 13.5 : (lvl === 2 ? 10.5 : (lvl === 3 ? 9 : 8)));
+        let initX = 0, initY = 0;
+        const anc = COMMUNITY_ANCHORS[comm] || { x: 0, y: 0 };
+        if (STATE.manualPos[nd.id]) {
+          initX = STATE.manualPos[nd.id].x;
+          initY = STATE.manualPos[nd.id].y;
+        } else if (prevPos[nd.id]) {
+          initX = prevPos[nd.id].x;
+          initY = prevPos[nd.id].y;
+        } else if (lvl === 0) {
+          initX = anc.x; initY = anc.y;
+        } else if (lvl === 1) {
+          initX = anc.x; initY = anc.y;
+        } else {
+          // Place around parent radially using golden angle
+          const idx = nodes.length;
+          const ang = idx * 2.39996;
+          const rad = lvl === 2 ? 132 : (lvl === 3 ? 105 : 92);
+          initX = (parentEntry ? parentEntry.x : anc.x) + rad * Math.cos(ang);
+          initY = (parentEntry ? parentEntry.y : anc.y) + rad * Math.sin(ang);
+        }
+
+        const entry = {
+          id: nd.id,
+          node: nd,
+          community: comm,
+          level: lvl,
+          r,
+          x: initX,
+          y: initY,
+          vx: 0,
+          vy: 0,
+          anchor: anc
+        };
+        byId[nd.id] = entry;
+        nodes.push(entry);
+        if (nd.kind === 'Company') visibleCompanies.push(entry);
+
+        if (parentEntry) {
+          edges.push({ source: parentEntry.id, target: entry.id, kind: 'tree', len: lvl === 1 ? 265 : (lvl === 2 ? 136 : 110) });
+        }
+
+        const vis = getVisibleHierarchyChildren(nd);
+        vis.forEach(c => walk(c, comm, entry));
+      }
+
+      if (STATE.tree) walk(STATE.tree, 'ROOT', null);
+
+      // Add shared L5 entities clustered on the right yellow hub
+      if (STATE.showCrossEdges && visibleCompanies.length > 0) {
+        const sharedMap = {};
+        visibleCompanies.forEach(compEntry => {
+          (compEntry.node.children || []).forEach(ent => {
+            if (ent.kind !== 'Entity') return;
+            const key = `shared::${ent.raw_id || ent.name}`;
+            if (!sharedMap[key]) {
+              const isRisk = ent.entity_type === 'RiskEvent';
+              const idx = Object.keys(sharedMap).length;
+              const ang = idx * 2.39996;
+              const anc = COMMUNITY_ANCHORS.SHARED;
+              const manual = STATE.manualPos[key];
+              const prev = prevPos[key];
+              const eObj = {
+                id: key,
+                node: { ...ent, id: key, level: 5 },
+                community: isRisk ? 'RISK' : 'SHARED',
+                level: 5,
+                r: 8.5,
+                x: manual ? manual.x : (prev ? prev.x : anc.x + 85 * Math.cos(ang)),
+                y: manual ? manual.y : (prev ? prev.y : anc.y + 85 * Math.sin(ang)),
+                vx: 0,
+                vy: 0,
+                anchor: anc
+              };
+              sharedMap[key] = eObj;
+              byId[key] = eObj;
+              nodes.push(eObj);
+            }
+            edges.push({
+              source: compEntry.id,
+              target: key,
+              kind: ent.entity_type === 'RiskEvent' ? 'risk' : 'cross',
+              len: 135
+            });
+          });
+        });
+      }
+
+      return { nodes, edges, byId };
+    }
+
+    function runForceLayout(graph, steps) {
+      const { nodes, edges, byId } = graph;
+      const n = nodes.length;
+      if (!n) return;
+
+      for (let it = 0; it < steps; it++) {
+        const cool = 1.0 - it / (steps + 15);
+        // 1. Repulsion between all node pairs (prevents crowding & label collision)
+        for (let i = 0; i < n; i++) {
+          const a = nodes[i];
+          for (let j = i + 1; j < n; j++) {
+            const b = nodes[j];
+            let dx = a.x - b.x, dy = a.y - b.y;
+            let d2 = dx * dx + dy * dy + 0.01;
+            const minD = (a.community === b.community ? 70 : 116);
+            if (d2 < 68000) {
+              const dist = Math.sqrt(d2);
+              const force = (2900 / d2) + (dist < minD ? (minD - dist) * 0.34 : 0);
+              const fx = (dx / dist) * force;
+              const fy = (dy / dist) * force;
+              a.vx += fx; a.vy += fy;
+              b.vx -= fx; b.vy -= fy;
+            }
+          }
+        }
+
+        // 2. Spring attraction along edges (radiates leaves tightly around community hub)
+        edges.forEach(e => {
+          const a = byId[e.source], b = byId[e.target];
+          if (!a || !b) return;
+          const dx = b.x - a.x, dy = b.y - a.y;
+          const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+          const targetLen = e.len || 85;
+          const k = e.kind === 'tree' ? 0.065 : 0.025;
+          const f = (dist - targetLen) * k;
+          const fx = (dx / dist) * f, fy = (dy / dist) * f;
+          a.vx += fx; a.vy += fy;
+          b.vx -= fx; b.vy -= fy;
+        });
+
+        // 3. Soft community anchor attraction keeping distinct colored starbursts well separated
+        nodes.forEach(nd => {
+          if (STATE.manualPos[nd.id]) return;
+          const gK = nd.level <= 1 ? 0.095 : (nd.level === 5 ? 0.042 : 0.018);
+          nd.vx += (nd.anchor.x - nd.x) * gK;
+          nd.vy += (nd.anchor.y - nd.y) * gK;
+
+          // Damping & max step cap
+          nd.vx *= 0.62;
+          nd.vy *= 0.62;
+          const sp = Math.hypot(nd.vx, nd.vy);
+          const maxSp = 18 * Math.max(0.25, cool);
+          if (sp > maxSp) {
+            nd.vx = (nd.vx / sp) * maxSp;
+            nd.vy = (nd.vy / sp) * maxSp;
+          }
+          nd.x += nd.vx;
+          nd.y += nd.vy;
+        });
+      }
+    }
+
+    function rebuildAndLayout() {
+      const g = buildVisibleGraph();
+      runForceLayout(g, 145);
+      STATE.lastLayout = g;
+      drawSvgFromLayout(g);
+    }
+
+    function drawSvgFromLayout(layout) {
+      const svg = document.getElementById('kgSvg');
+      const { nodes, edges, byId } = layout;
+
+      const neighbors = new Set();
+      if (STATE.selected) {
+        neighbors.add(STATE.selected);
+        edges.forEach(e => {
+          if (e.source === STATE.selected) neighbors.add(e.target);
+          if (e.target === STATE.selected) neighbors.add(e.source);
+        });
+      }
+
+      const edgeSvg = edges.map(e => {
+        const a = byId[e.source], b = byId[e.target];
+        if (!a || !b) return '';
+        const hi = STATE.selected && (e.source === STATE.selected || e.target === STATE.selected);
+        let col = '#b0bac9';
+        if (e.kind === 'risk') col = '#ef4444';
+        else if (hi) col = '#0f766e';
+        const sw = hi ? 1.85 : (e.kind === 'tree' ? 1.0 : 0.85);
+        return `<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="${col}" stroke-width="${sw}" opacity="${STATE.selected && !hi ? 0.45 : 0.88}" />`;
+      }).join('');
+
+      const nodeSvg = nodes.map(nd => {
+        const pal = CLUSTER_COLORS[nd.community] || CLUSTER_COLORS.ROOT;
+        const isSel = STATE.selected && nd.node.name === STATE.selected && nd.node.kind === 'Company';
+        const isNbr = neighbors.has(nd.id);
+        const hasCh = nd.level < 4 && (nd.node.children || []).length > 0;
+        const isExp = STATE.expanded.has(nd.id);
+
+        let rawLabel = nd.node.name;
+        if (nd.node.kind === 'Company') rawLabel = rawLabel.replace(/有限责任公司|股份有限公司|有限公司/g, '');
+        if (rawLabel.length > 9) rawLabel = rawLabel.slice(0, 8) + '…';
+        if (nd.level === 1) rawLabel = `${nd.node.name}(${nd.node.company_count || 0})`;
+
+        const glyph = hasCh && !isExp
+          ? `<text x="${nd.x.toFixed(1)}" y="${(nd.y + 3.5).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">+</text>`
+          : (nd.node.kind === 'Company' && nd.node.overall_state === 'TOP'
+            ? `<circle cx="${(nd.x + nd.r * 0.72).toFixed(1)}" cy="${(nd.y - nd.r * 0.72).toFixed(1)}" r="3.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1" />`
+            : (nd.node.kind === 'Company' && nd.node.overall_state === 'T'
+              ? `<circle cx="${(nd.x + nd.r * 0.72).toFixed(1)}" cy="${(nd.y - nd.r * 0.72).toFixed(1)}" r="3.5" fill="#10b981" stroke="#ffffff" stroke-width="1" />`
+              : ''));
+
+        const strokeCol = isSel ? '#0f172a' : (isNbr ? '#0f766e' : pal.stroke);
+        const sw = isSel ? 2.6 : 1.4;
+        const op = (STATE.selected && !isSel && !isNbr && nd.level >= 3) ? 0.55 : 1.0;
+
+        return `
+          <g class="kg-node" opacity="${op}" data-id="${String(nd.id).replace(/"/g, '&quot;')}" data-kind="${nd.node.kind}" data-name="${String(nd.node.name).replace(/"/g, '&quot;')}" data-parent="${String(nd.node.parentId || '').replace(/"/g, '&quot;')}">
+            <circle class="core" cx="${nd.x.toFixed(1)}" cy="${nd.y.toFixed(1)}" r="${nd.r}" fill="${pal.fill}" stroke="${strokeCol}" stroke-width="${sw}" />
+            ${glyph}
+            <text x="${nd.x.toFixed(1)}" y="${(nd.y + nd.r + 11.5).toFixed(1)}" text-anchor="middle" fill="${isSel ? '#0f172a' : '#475569'}" font-size="${nd.level <= 1 ? 10.5 : 9.2}" font-weight="${nd.level <= 1 || isSel ? '700' : '500'}">${rawLabel}</text>
+          </g>
+        `;
+      }).join('');
+
+      svg.innerHTML = `<g id="viewportG" transform="translate(${STATE.viewX}, ${STATE.viewY}) scale(${STATE.zoom})">${edgeSvg}${nodeSvg}</g>`;
+    }
+
+    function applyTransform() {
+      const g = document.getElementById('viewportG');
+      if (g) g.setAttribute('transform', `translate(${STATE.viewX}, ${STATE.viewY}) scale(${STATE.zoom})`);
+    }
+
+    function handleNodeClick(id, kind, name, parentId) {
+      if (kind === 'ShowMore') {
+        STATE.pageLimit[parentId] = (STATE.pageLimit[parentId] || 12) + 12;
+        rebuildAndLayout();
+        return;
+      }
+      if (kind === 'Entity') {
+        if (STATE.selected) showCompanyDrawer(STATE.selected);
+        return;
+      }
+      if (kind === 'Company') {
+        STATE.selected = name;
+        renderRoster();
+        drawSvgFromLayout(STATE.lastLayout);
+        showCompanyDrawer(name);
+        return;
+      }
+      if (STATE.expanded.has(id)) STATE.expanded.delete(id);
+      else STATE.expanded.add(id);
+      rebuildAndLayout();
+    }
+
+    function fitView() {
+      const g = STATE.lastLayout;
+      if (!g || !g.nodes.length) return;
+      const rect = document.getElementById('canvasStage').getBoundingClientRect();
+      const xs = g.nodes.map(n => n.x), ys = g.nodes.map(n => n.y);
+      const minX = Math.min(...xs) - 70, maxX = Math.max(...xs) + 70;
+      const minY = Math.min(...ys) - 75, maxY = Math.max(...ys) + 75;
+      const availW = Math.max(280, rect.width - 60);
+      const availH = Math.max(240, rect.height - 95);
+      const sc = Math.min(availW / Math.max(200, maxX - minX), availH / Math.max(200, maxY - minY));
+      STATE.zoom = Math.max(0.45, Math.min(1.35, sc));
+      STATE.viewX = rect.width / 2 - ((minX + maxX) / 2) * STATE.zoom;
+      STATE.viewY = (rect.height + 30) / 2 - ((minY + maxY) / 2) * STATE.zoom;
+      applyTransform();
+    }
+
+    function zoomBy(factor) {
+      const rect = document.getElementById('canvasStage').getBoundingClientRect();
+      const cx = rect.width / 2, cy = rect.height / 2;
+      const newZ = Math.max(0.32, Math.min(2.8, STATE.zoom * factor));
+      STATE.viewX = cx - (cx - STATE.viewX) * (newZ / STATE.zoom);
+      STATE.viewY = cy - (cy - STATE.viewY) * (newZ / STATE.zoom);
+      STATE.zoom = newZ;
+      applyTransform();
+    }
+
+    (function bindSvgInteractions() {
+      const svg = document.getElementById('kgSvg');
+      let mode = null; // 'pan' | 'node'
+      let dragNode = null;
+      let startX = 0, startY = 0, movedPx = 0, startNX = 0, startNY = 0;
+
+      svg.addEventListener('wheel', e => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.12 : 0.89;
+        const rect = svg.getBoundingClientRect();
+        const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+        const newZ = Math.max(0.32, Math.min(2.8, STATE.zoom * factor));
+        STATE.viewX = mx - (mx - STATE.viewX) * (newZ / STATE.zoom);
+        STATE.viewY = my - (my - STATE.viewY) * (newZ / STATE.zoom);
+        STATE.zoom = newZ;
+        applyTransform();
+      }, { passive: false });
+
+      svg.addEventListener('mousedown', e => {
+        startX = e.clientX; startY = e.clientY; movedPx = 0;
+        const gNode = e.target.closest ? e.target.closest('.kg-node') : null;
+        if (gNode && STATE.lastLayout) {
+          mode = 'node';
+          const id = gNode.getAttribute('data-id');
+          const kind = gNode.getAttribute('data-kind');
+          const name = gNode.getAttribute('data-name');
+          const parentId = gNode.getAttribute('data-parent');
+          const ent = STATE.lastLayout.byId[id];
+          startNX = ent ? ent.x : 0;
+          startNY = ent ? ent.y : 0;
+          dragNode = { id, kind, name, parentId, ent };
+        } else {
+          mode = 'pan';
+          svg.style.cursor = 'grabbing';
+        }
+      });
+
+      window.addEventListener('mousemove', e => {
+        if (!mode) return;
+        const dx = e.clientX - startX, dy = e.clientY - startY;
+        movedPx = Math.hypot(dx, dy);
+        if (mode === 'pan') {
+          STATE.viewX += dx; STATE.viewY += dy;
+          startX = e.clientX; startY = e.clientY;
+          applyTransform();
+        } else if (mode === 'node' && dragNode && dragNode.ent && movedPx > 4) {
+          const nx = startNX + dx / STATE.zoom;
+          const ny = startNY + dy / STATE.zoom;
+          dragNode.ent.x = nx;
+          dragNode.ent.y = ny;
+          STATE.manualPos[dragNode.id] = { x: nx, y: ny };
+          drawSvgFromLayout(STATE.lastLayout);
+        }
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (mode === 'node' && dragNode && movedPx <= 4) {
+          handleNodeClick(dragNode.id, dragNode.kind, dragNode.name, dragNode.parentId);
+        }
+        mode = null;
+        dragNode = null;
+        svg.style.cursor = 'grab';
+      });
+    })();
+
+    // Auto-refresh modal controls
+    function openRefreshModal() {
+      const c = STATE.refreshCfg;
+      document.getElementById('customDaysInput').value = c.enabled ? String(c.interval_days || 15) : '';
+      syncModalUI(c.enabled ? c.interval_days : 0, c.preset);
+      document.getElementById('refreshModal').classList.add('open');
+    }
+
+    function closeRefreshModal() {
+      document.getElementById('refreshModal').classList.remove('open');
+    }
+
+    function pickPreset(days, presetName) {
+      document.getElementById('customDaysInput').value = days > 0 ? String(days) : '';
+      STATE.refreshCfg.interval_days = days > 0 ? days : 15;
+      STATE.refreshCfg.preset = presetName;
+      STATE.refreshCfg.enabled = days > 0;
+      syncModalUI(days, presetName);
+    }
+
+    function onCustomDaysInput() {
+      const raw = document.getElementById('customDaysInput').value.trim();
+      const days = raw === '' ? 15 : parseFloat(raw);
+      if (isNaN(days) || days <= 0) return;
+      STATE.refreshCfg.interval_days = days;
+      STATE.refreshCfg.preset = days === 15 ? 'half_month' : (days === 7 ? 'weekly' : (days === 30 ? 'monthly' : 'custom'));
+      STATE.refreshCfg.enabled = true;
+      syncModalUI(days, STATE.refreshCfg.preset);
+    }
+
+    function syncModalUI(days, presetName) {
+      document.querySelectorAll('.preset-btn').forEach(b => {
+        const d = parseFloat(b.dataset.days);
+        b.classList.toggle('active', (!STATE.refreshCfg.enabled && d === 0) || (STATE.refreshCfg.enabled && Math.abs(d - days) < 1e-6));
+      });
+      const m = STATE.payload.meta || {};
+      const region = m.region || '深圳';
+      const industry = m.industry || '低空经济';
+      const scope = m.scope || `${region}_${industry}`;
+      const nxt = computeNextRunStr(days, STATE.refreshCfg.enabled);
+      STATE.refreshCfg.next_run_str = nxt;
+      document.getElementById('nextRunPreview').textContent = `下次重爬：${nxt}`;
+
+      if (!STATE.refreshCfg.enabled) {
+        document.getElementById('mcpCmdBox').textContent = `configure_auto_refresh(region="${region}", industry="${industry}", scope="${scope}", enabled=False)`;
+        document.getElementById('cliCmdBox').textContent = `python -m industry_graph_mcp refresh --set --region "${region}" --industry "${industry}" --disable`;
+      } else {
+        const dVal = days || 15;
+        document.getElementById('mcpCmdBox').textContent = `configure_auto_refresh(region="${region}", industry="${industry}", scope="${scope}", interval_days=${dVal})`;
+        document.getElementById('cliCmdBox').textContent = `python -m industry_graph_mcp refresh --set --region "${region}" --industry "${industry}" --days ${dVal}`;
+      }
+    }
+
+    function saveLocalRefreshChoice() {
+      const scope = (STATE.payload.meta || {}).scope || 'default';
+      try { localStorage.setItem('igraph_refresh_' + scope, JSON.stringify(STATE.refreshCfg)); } catch {}
+      updateRefreshPill();
+      closeRefreshModal();
+    }
+
+    function copyCliCmd() {
+      const txt = document.getElementById('cliCmdBox').textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+    }
+
+    function openInsightModal() {
+      renderInsightModal();
+      document.getElementById('insightModal').classList.add('open');
+    }
+
+    function closeInsightModal() {
+      document.getElementById('insightModal').classList.remove('open');
+    }
+
+    function renderInsightModal() {
+      const ins = STATE.payload && STATE.payload.insight;
+      const body = document.getElementById('insightBody');
+      if (!ins) {
+        body.innerHTML = '<div class="insight-sec"><h4>提示</h4>当前载荷暂未附带结构化研报洞察包（可运行 <code>generate_industry_insight_report</code> 生成完整 9 章研报）。</div>';
+        return;
+      }
+      const m = ins.meta || {};
+      const lc = ins.lifecycle_assessment || {};
+      const cd = ins.chain_value_diagnosis || {};
+      const cc = ins.competition_and_clusters || {};
+      const db = ins.data_boundary || {};
+      document.getElementById('insightTitle').textContent = `📑 【产业深度洞察研报】${m.region || ''} · ${m.industry || ''}`;
+      document.getElementById('insightSub').textContent =
+        `作用域: ${m.scope || ''} · 方法论: ${m.methodology || ''} · 完整 Markdown: REPORT_Industry_Insight_产业深度研报.md`;
+
+      const takeawaysHtml = (ins.executive_takeaways || []).map(t => `<li>${t}</li>`).join('');
+      const scenRows = (ins.scenario_matrix || []).slice(0, 8).map(r => `
+        <tr>
+          <td><b>${r.scenario}</b></td>
+          <td>${r.tiers || '—'}</td>
+          <td>${r.company_count} (${r.share_pct}%)</td>
+          <td>${(r.representatives || []).join('、') || '—'}</td>
+        </tr>
+      `).join('');
+      const distRows = (cc.regional_clusters || []).slice(0, 6).map(rc => `
+        <tr>
+          <td><b>${rc.district}</b></td>
+          <td>${rc.count} (${rc.share_pct}%)</td>
+          <td>${rc.dominant_chain}</td>
+          <td>${rc.functional_role}</td>
+        </tr>
+      `).join('');
+      const benchRows = (ins.benchmark_cases || []).slice(0, 6).map(b => `
+        <tr>
+          <td><b>${b.name}</b></td>
+          <td><span class="badge b-${b.overall_state}">${b.overall_state} (${b.confidence})</span></td>
+          <td>${b.chain_tier} · ${b.application_scenario}</td>
+          <td>${b.core_tech || '—'}</td>
+        </tr>
+      `).join('');
+      const painHtml = (ins.pain_point_chains || []).map(p => `
+        <div style="margin-bottom:8px;padding:8px 10px;background:#ffffff;border:1px solid var(--border);border-radius:8px;">
+          <div style="font-weight:700;color:#0f172a;margin-bottom:3px;">${p.title}</div>
+          <div style="font-size:11.5px;color:#475569;"><b>因果传导：</b>${p.cause} → ${p.mechanism}</div>
+          <div style="font-size:11.5px;color:#0f766e;margin-top:2px;"><b>本库实证：</b>${p.evidence}</div>
+          <div style="font-size:11.5px;color:#334155;margin-top:2px;"><b>破局抓手：</b>${p.lever}</div>
+        </div>
+      `).join('');
+      const trendHtml = (ins.trend_outlook || []).map(tr => `
+        <li><b>${tr.theme}：</b>${tr.signal} <span style="color:#0f766e;">（锚点：${tr.anchoring}）</span></li>
+      `).join('');
+      const actEntries = Object.entries(ins.action_agenda || {}).map(([role, items]) => `
+        <div style="background:#ffffff;border:1px solid var(--border);border-radius:8px;padding:8px 10px;">
+          <div style="font-weight:700;color:#0f766e;margin-bottom:4px;">${role}</div>
+          <ol style="margin:0 0 0 16px;font-size:11.5px;color:#334155;">${(items || []).map(x => `<li>${x}</li>`).join('')}</ol>
+        </div>
+      `).join('');
+      const refHtml = (ins.macro_policy_refs || []).slice(0, 6).map(rf => `
+        <li><b>[${rf.category}]</b> ${rf.title} — <a href="${rf.url}" target="_blank" style="color:#0f766e;">${(rf.url || '').slice(0, 65)}</a></li>
+      `).join('') || '<li>未开启实时宏观检索或暂无额外外部文件线索。</li>';
+
+      body.innerHTML = `
+        <div class="insight-sec">
+          <h4>0. 金字塔核心结论（Executive Takeaways）</h4>
+          <ol>${takeawaysHtml}</ol>
+        </div>
+        <div class="insight-grid-2">
+          <div class="insight-sec">
+            <h4>1. 生命周期阶段：${lc.stage || '—'}</h4>
+            <div>${lc.rationale || ''}</div>
+          </div>
+          <div class="insight-sec">
+            <h4>2. 产业链价值与结构卡点</h4>
+            <div>上游 <b>${cd.upstream || 0} 家 (${cd.upstream_share_pct || 0}%)</b> · 中游 <b>${cd.midstream || 0} 家 (${cd.midstream_share_pct || 0}%)</b> · 下游 <b>${cd.downstream || 0} 家 (${cd.downstream_share_pct || 0}%)</b> · 待核 BOT <b>${cd.unverified_bot || 0} 家</b></div>
+            <div style="margin-top:4px;color:#b45309;font-weight:600;">诊断：${cd.bottleneck_hint || ''}</div>
+          </div>
+        </div>
+        <div class="insight-grid-2">
+          <div class="insight-sec">
+            <h4>3. 应用场景热力矩阵（Top 8）</h4>
+            <table class="insight-table"><thead><tr><th>应用场景</th><th>环节</th><th>企业(占比)</th><th>代表企业</th></tr></thead><tbody>${scenRows}</tbody></table>
+          </div>
+          <div class="insight-sec">
+            <h4>4. 区域集群功能分工（Gini=${cc.spatial_gini ?? 0}）</h4>
+            <table class="insight-table"><thead><tr><th>区县</th><th>数量</th><th>主导环节</th><th>产业定位</th></tr></thead><tbody>${distRows}</tbody></table>
+          </div>
+        </div>
+        <div class="insight-sec">
+          <h4>5. 高置信标杆企业画像（核验源可追溯）</h4>
+          <table class="insight-table"><thead><tr><th>企业名称</th><th>Belnap态</th><th>链条 · 场景</th><th>核心技术摘要</th></tr></thead><tbody>${benchRows}</tbody></table>
+        </div>
+        <div class="insight-sec">
+          <h4>6. 行业痛点“因 → 机制 → 实证 → 抓手”因果链</h4>
+          ${painHtml}
+        </div>
+        <div class="insight-sec">
+          <h4>7. 2025–2026 前瞻趋势与公开政策/智库参考</h4>
+          <ul>${trendHtml}</ul>
+          <div style="margin-top:8px;font-weight:700;color:#334155;">实采宏观政策与智库研究链接：</div>
+          <ul style="font-size:11.5px;">${refHtml}</ul>
+        </div>
+        <div class="insight-sec">
+          <h4>8. 分角色行动清单 & 样本边界声明</h4>
+          <div class="insight-grid-2">${actEntries}</div>
+          <div style="margin-top:8px;padding:8px 10px;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;font-size:11.5px;color:#78350f;">
+            <b>数据边界与覆盖偏差：</b>纳管 ${db.total_companies || 0} 家（Deep ${db.deep_verified || 0} / Light ${db.light_verified || 0} / T=${db.verified_t_pct || 0}% / BOT=${db.bot_pct || 0}% / TOP=${db.top_pct || 0}% / F=${db.risk_f_pct || 0}%），每 ${db.auto_refresh_days || 15} 天自动更新。${db.coverage_statement || ''}
+          </div>
+        </div>
+      `;
+    }
+
+    window.addEventListener('resize', () => STATE.lastLayout && fitView());
+    bootstrap();
+  </script>
+</body>
+</html>

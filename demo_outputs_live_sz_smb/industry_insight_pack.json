@@ -1,0 +1,740 @@
+{
+  "meta": {
+    "scope": "深圳_低空经济",
+    "region": "深圳",
+    "industry": "低空经济",
+    "generated_at": "2026-12-16 18:47",
+    "methodology": "中金/中信定量格局 + 麦肯锡金字塔因果链 + 艾瑞场景热力 + 赛迪强链集群 + Belnap四值零幻觉核验"
+  },
+  "executive_takeaways": [
+    "样本全貌与数据可信边界：共纳管「深圳·低空经济」245 家非排除企业，沉淀 2513 条交叉印证证据；强印证 T=2.45%、冲突 TOP=5.31%（13 家）、风险 F=0.0%（0 家），未穿透字段诚实保留 BOT=92.24%。",
+    "产业生命周期判断：处于「转型演进期（存量底座升级与新赛道卡位并行）」，已核年份企业中 2020+ 新设占比 34.9%，细分赛道 HHI=4464.17（高度集聚型(HHI≥2500)，CR3=88.46%）。",
+    "产业链结构卡点：已核验链条呈上 3(13.04%) / 中 19(82.61%) / 下 0(0.0%) 分布（待核 BOT 222 家），诊断结论为「上游核心部件占比偏低（存在强链补链缺口）」。",
+    "核心应用场景热力：已映射场景中以 无人机制造与系统集成(44家)、飞控与动力核心配套(18家)、储能与绿色能源(7家) 为主力落地方向，呈现“中游系统集成密集、垂直细分长尾并存”的生态结构。",
+    "空间集聚与集群分工：已核验区县空间基尼系数 0.4751（前三大区县占比 CR3=51.02%），核心承载区为 龙岗区(22.45%)、南山区(18.37%)、福田区(10.2%)。"
+  ],
+  "macro_policy_refs": [
+    {
+      "category": "regional_report",
+      "title": "深度丨关于深圳，了解这些就够了！ - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/40192293",
+      "snippet": "2018年7月20日 · 深圳概况 深圳，中国设立的第一个经济特区，全国第四大城市，全球第五大金融中心。 在短短40年间，从滨海的一 … 阅读更多",
+      "domain": "zhuanlan.zhihu.com",
+      "authority_type": "web_search",
+      "query": "深圳 低空经济 发展白皮书 OR 产业规划 OR 调研报告"
+    },
+    {
+      "category": "regional_report",
+      "title": "2025低空经济发展白皮书_飞行器_深圳_系统",
+      "url": "https://news.sohu.com/a/897576277_121924045",
+      "snippet": "2025年5月22日 - 2023年以来,我国将 低空经济 纳入战略性新兴产业, 深圳 更率先出台全国首部 产业 促进条例,标志着这一领域进入规范化 发展 新阶段。.基建先行: 城市C... news.sohu.com 反馈",
+      "domain": "news.sohu.com",
+      "authority_type": "web_search",
+      "query": "深圳 低空经济 发展白皮书 OR 产业规划 OR 调研报告"
+    },
+    {
+      "category": "regional_report",
+      "title": "2026低空经济发展白皮书6.0.pdf-原创力文档",
+      "url": "https://max.book118.com/html/2026/1204/8042017104011002.shtm",
+      "snippet": "2026年12月8日 - 低空 经济发展 白皮书 6.0-迈向时空计算的未来编制说明.在 深圳 的实践中,我们越来越清楚地看到, 低空 规模化运行以后,最难的问题往往不在单架飞行器.本 白皮 ...",
+      "domain": "max.book118.com",
+      "authority_type": "web_search",
+      "query": "深圳 低空经济 发展白皮书 OR 产业规划 OR 调研报告"
+    },
+    {
+      "category": "regional_report",
+      "title": "创建工作生活新范式 开拓经济增长新空间_低空经济发展白皮书深圳方案下载-CSDN博客",
+      "url": "https://blog.csdn.net/FL63Zv9Zou86950w/article/details/127981130",
+      "snippet": "1条评论 &nbsp发贴时间：2025年12月27日 订阅专栏IDEA研究院发布《 低空 经济发展 白皮书 ——深圳方案》,旨在推动 低空 经济的发展. 低空 经济利用1000米以内的空域,通过技术创新促进 产业 发... blog.csdn.net 反馈",
+      "domain": "blog.csdn.net",
+      "authority_type": "web_search",
+      "query": "深圳 低空经济 发展白皮书 OR 产业规划 OR 调研报告"
+    },
+    {
+      "category": "regional_report",
+      "title": "深圳发布《低空经济发展白皮书2.0-全数字化方案》",
+      "url": "https://www.dutenews.com/n/article/7865225",
+      "snippet": "2023年11月23日 - 摘要11月23日 ,在 深圳 举行的 世界 低空经济 论坛 上,深圳发布了《 低空经济发展白皮书 2.0-全数字化方案》.李世鹏解读 白皮书 称,低空经济是 新质生... www.dutenews.com 反馈",
+      "domain": "dutenews.com",
+      "authority_type": "web_search",
+      "query": "深圳 低空经济 发展白皮书 OR 产业规划 OR 调研报告"
+    },
+    {
+      "category": "regional_report",
+      "title": "2023低空经济发展白皮书报告(附下载)_空域_数字_自然资源",
+      "url": "https://www.sohu.com/a/743480195_121785059",
+      "snippet": "2023年12月12日 - 为了进一步推动 低空经济发展 ,粤港澳大湾区数字 经济 研究院于 2022年 11 月 22 日,将自身对 低空经济 的理解和 发展 低空经济 的理念和方法整理出《低... www.sohu.com 反馈",
+      "domain": "sohu.com",
+      "authority_type": "web_search",
+      "query": "深圳 低空经济 发展白皮书 OR 产业规划 OR 调研报告"
+    },
+    {
+      "category": "regional_report",
+      "title": "187页|低空经济发展白皮书(3.0)安全体系_运行_管理_社会",
+      "url": "https://business.sohu.com/a/874723842_122346174",
+      "snippet": "2025年3月27日 - 白皮书 还详细介绍了 深圳 在 低空经济 基础设施建设方面的实践成果,包括智能融合 低空 系统(SILAS)的开发与应用.社会安全章节则从法律与制度保障... business.sohu.com 反馈",
+      "domain": "business.sohu.com",
+      "authority_type": "web_search",
+      "query": "深圳 低空经济 发展白皮书 OR 产业规划 OR 调研报告"
+    },
+    {
+      "category": "thinktank_insight",
+      "title": "全是干货！2026年低空经济行业355篇顶级报告，吐血整理！（无人机应用...",
+      "url": "https://zhuanlan.zhihu.com/p/706615665",
+      "snippet": "艾瑞咨询-2024年中国低空经济行业前景研究报告：垂直起降.pdf 开源证券-电力设备行业深度报告：低空经济报告系列九，复盘及展望低空经济板块节奏.pdf 浙商证券-电池行业低空经济系列之三：民用无人机行业 长坡厚雪，产业升级和政策催化共促发展.pdf",
+      "domain": "zhuanlan.zhihu.com",
+      "authority_type": "web_search",
+      "query": "低空经济 行业研报 竞争格局 痛点 趋势 中金 OR 中信 OR 赛迪 OR 艾瑞"
+    },
+    {
+      "category": "thinktank_insight",
+      "title": "研究报告-艾瑞咨询",
+      "url": "https://www.iresearch.com.cn/report.shtml",
+      "snippet": "艾瑞研究院发布累计超过3000份市场研究报告，在新经济领域具有领先的市场研究地位。",
+      "domain": "iresearch.com.cn",
+      "authority_type": "web_search",
+      "query": "低空经济 行业研报 竞争格局 痛点 趋势 中金 OR 中信 OR 赛迪 OR 艾瑞"
+    },
+    {
+      "category": "thinktank_insight",
+      "title": "低空经济（一种新型的综合性经济形态）_百度百科",
+      "url": "https://baike.baidu.com/item/%E4%BD%8E%E7%A9%BA%E7%BB%8F%E6%B5%8E/50884294",
+      "snippet": "低空经济（Low-altitude Economy）是一种新型的综合性 经济形态。 它以 低空飞行 活动为核心，以有人或无人驾驶飞行、低空智联网 … 阅读更多",
+      "domain": "baike.baidu.com",
+      "authority_type": "web_search",
+      "query": "低空经济 行业研报 竞争格局 痛点 趋势 中金 OR 中信 OR 赛迪 OR 艾瑞"
+    },
+    {
+      "category": "thinktank_insight",
+      "title": "低空空域_百度百科",
+      "url": "https://baike.baidu.com/item/%E4%BD%8E%E7%A9%BA%E7%A9%BA%E5%9F%9F/5373591",
+      "snippet": "低空空域通常指地面以上真高1000米以下的飞行区域，根据地区需求可延伸至3000米以下。 2009年全国低空空域管理改革研讨会首次 … 阅读更多",
+      "domain": "baike.baidu.com",
+      "authority_type": "web_search",
+      "query": "低空经济 行业研报 竞争格局 痛点 趋势 中金 OR 中信 OR 赛迪 OR 艾瑞"
+    },
+    {
+      "category": "thinktank_insight",
+      "title": "低空司-国家发展和改革委员会",
+      "url": "https://www.ndrc.gov.cn/fzggw/jgsj/dks/",
+      "snippet": "2025年2月19日 · 发展低空经济是以习近平同志为核心的党中央作出的战略部署。 低空经济发展司是负责拟订并组织实施低空经济发展 … 阅读更多",
+      "domain": "ndrc.gov.cn",
+      "authority_type": "gov_registry",
+      "query": "低空经济 行业研报 竞争格局 痛点 趋势 中金 OR 中信 OR 赛迪 OR 艾瑞"
+    },
+    {
+      "category": "ledger_gov",
+      "title": "[深圳市南湖勘测技术有限公司] 政务/公网披露",
+      "url": "http://www.ccgp.gov.cn/cggg/dfgg/zbgg/202012/t20201230_15729334.htm",
+      "snippet": "深圳市龙岗区宝龙街道办事处无人机航拍巡查服务项目中标公告 2020年12月30日 - 1 深圳市 南湖",
+      "domain": "www.ccgp.gov.cn",
+      "authority_type": "gov_registry",
+      "query": "evidence_ledger"
+    }
+  ],
+  "lifecycle_assessment": {
+    "stage": "转型演进期（存量底座升级与新赛道卡位并行）",
+    "known_cohort_count": 43,
+    "new_wave_count": 15,
+    "old_base_count": 28,
+    "new_wave_share_pct": 34.9,
+    "cohorts": [
+      [
+        "2016-2019年(早期布局)",
+        12
+      ],
+      [
+        "≤2015年(老牌底座)",
+        16
+      ],
+      [
+        "2020-2022年(扩容期)",
+        8
+      ],
+      [
+        "2023年+(新锐涌现)",
+        7
+      ],
+      [
+        "成立年份待核(BOT)",
+        202
+      ]
+    ],
+    "size_distribution": [
+      [
+        "unknown",
+        209
+      ],
+      [
+        "micro",
+        29
+      ],
+      [
+        "large",
+        4
+      ],
+      [
+        "small",
+        2
+      ],
+      [
+        "medium",
+        1
+      ]
+    ],
+    "rationale": "在 43 家已核出成立年份的主体中，2020 年及以后新设企业占比 34.9%（15 家），细分赛道 HHI=4464.17（高度集聚型(HHI≥2500)），CR3=88.46%；推断中小微主体 32 家，未知规模 209 家。"
+  },
+  "chain_value_diagnosis": {
+    "upstream": 3,
+    "midstream": 19,
+    "downstream": 0,
+    "support": 1,
+    "unverified_bot": 222,
+    "upstream_share_pct": 13.04,
+    "midstream_share_pct": 82.61,
+    "downstream_share_pct": 0.0,
+    "bottleneck_hint": "上游核心部件占比偏低（存在强链补链缺口）",
+    "upstream_keywords": [
+      "飞控与动力核心配套",
+      "飞控",
+      "低空经济",
+      "人工智能",
+      "无人机"
+    ],
+    "midstream_keywords": [
+      "无人机",
+      "低空经济",
+      "无人机制造与系统集成",
+      "无人机培训与考证",
+      "通航飞行与空域服务",
+      "编队演出与文旅"
+    ],
+    "downstream_keywords": [
+      "检验检测与适航认证",
+      "CNAS",
+      "检验检测",
+      "飞控",
+      "无人机",
+      "认证"
+    ]
+  },
+  "scenario_matrix": [
+    {
+      "scenario": "待核验场景(BOT)",
+      "tiers": "中游 / 待核验环节(BOT)",
+      "domains": "低空经济与无人机 / 高端装备与智能制造",
+      "company_count": 143,
+      "share_pct": 58.37,
+      "representatives": [
+        "深圳市塞防科技有限公司",
+        "深圳市飞尔沃科技有限公司",
+        "深圳航景科技有限公司"
+      ]
+    },
+    {
+      "scenario": "无人机制造与系统集成",
+      "tiers": "中游 / 待核验环节(BOT)",
+      "domains": "低空经济与无人机 / 低空经济(待细分核验)",
+      "company_count": 44,
+      "share_pct": 17.96,
+      "representatives": [
+        "深圳天鹰兄弟无人机创新有限公司",
+        "深圳卓翼无人机技术有限公司",
+        "紫创光科(深圳)无人机技术有限公司"
+      ]
+    },
+    {
+      "scenario": "飞控与动力核心配套",
+      "tiers": "上游 / 中游 / 待核验环节(BOT)",
+      "domains": "关键元器件与核心部件 / 低空经济与无人机",
+      "company_count": 18,
+      "share_pct": 7.35,
+      "representatives": [
+        "深圳市艾飞智控科技有限公司",
+        "深圳市飞控科技有限公司",
+        "深圳市飞研智能科技有限公司"
+      ]
+    },
+    {
+      "scenario": "储能与绿色能源",
+      "tiers": "待核验环节(BOT)",
+      "domains": "新能源与储能",
+      "company_count": 7,
+      "share_pct": 2.86,
+      "representatives": [
+        "深圳伟鹏世纪新能源科技有限公司",
+        "深圳市伊特新能源科技有限公司",
+        "深圳市大宋新能源科技有限公司"
+      ]
+    },
+    {
+      "scenario": "航拍测绘与地理信息",
+      "tiers": "中游 / 待核验环节(BOT)",
+      "domains": "高端装备与智能制造 / 低空经济(待细分核验)",
+      "company_count": 7,
+      "share_pct": 2.86,
+      "representatives": [
+        "深圳赛广航拍设备有限公司",
+        "深圳市飞拓航拍科技有限公司",
+        "深圳市南湖勘测技术有限公司"
+      ]
+    },
+    {
+      "scenario": "通航飞行与空域服务",
+      "tiers": "中游 / 待核验环节(BOT)",
+      "domains": "低空经济与无人机 / 低空经济(待细分核验)",
+      "company_count": 5,
+      "share_pct": 2.04,
+      "representatives": [
+        "深圳市通航航空服务有限公司",
+        "深圳通航国际飞机工业集团有限公司",
+        "深圳坤翔通用航空有限公司"
+      ]
+    },
+    {
+      "scenario": "无人机培训与考证",
+      "tiers": "中游 / 待核验环节(BOT)",
+      "domains": "低空经济与无人机",
+      "company_count": 4,
+      "share_pct": 1.63,
+      "representatives": [
+        "全球鹰（深圳）无人机有限公司",
+        "深圳市翼飞鸿天无人机科技有限公司",
+        "汇飞行科技（深圳）有限公司"
+      ]
+    },
+    {
+      "scenario": "载人交通与eVTOL出行",
+      "tiers": "中游 / 待核验环节(BOT)",
+      "domains": "低空经济与无人机 / 低空经济(待细分核验)",
+      "company_count": 3,
+      "share_pct": 1.22,
+      "representatives": [
+        "深圳市英武智能科技有限公司",
+        "英武智能是深圳市英武智能科技有限公司",
+        "深圳垂直起降飞行器创新中心有限公司"
+      ]
+    },
+    {
+      "scenario": "人工智能与行业软件",
+      "tiers": "待核验环节(BOT)",
+      "domains": "低空经济(待细分核验) / 人工智能与算法软件",
+      "company_count": 2,
+      "share_pct": 0.82,
+      "representatives": [
+        "深圳市道通智能航空技术股份有限公司",
+        "深圳市迪普伦人工智能技术有限公司"
+      ]
+    },
+    {
+      "scenario": "低空物流与配送",
+      "tiers": "待核验环节(BOT)",
+      "domains": "低空经济(待细分核验) / 现代商贸与数字物流",
+      "company_count": 2,
+      "share_pct": 0.82,
+      "representatives": [
+        "深圳市中飞供应链有限公司",
+        "深圳市天和双力物流自动化设备有限公司"
+      ]
+    },
+    {
+      "scenario": "农林植保",
+      "tiers": "待核验环节(BOT)",
+      "domains": "低空经济(待细分核验)",
+      "company_count": 2,
+      "share_pct": 0.82,
+      "representatives": [
+        "深圳梦之鹰科技有限公司",
+        "鹰飞（深圳）航空植保创新科技有限公司"
+      ]
+    },
+    {
+      "scenario": "医疗诊断与临床器械",
+      "tiers": "中游 / 待核验环节(BOT)",
+      "domains": "生物医药与医疗器械",
+      "company_count": 2,
+      "share_pct": 0.82,
+      "representatives": [
+        "深圳市东迪欣科技有限公司",
+        "深圳博芮健制药有限公司"
+      ]
+    },
+    {
+      "scenario": "智能制造与自动化产线",
+      "tiers": "待核验环节(BOT)",
+      "domains": "高端装备与智能制造",
+      "company_count": 2,
+      "share_pct": 0.82,
+      "representatives": [
+        "深圳富联智能制造产业创新中心有限公司",
+        "深圳市智驰智能制造设备有限公司"
+      ]
+    },
+    {
+      "scenario": "编队演出与文旅",
+      "tiers": "中游",
+      "domains": "低空经济与无人机",
+      "company_count": 2,
+      "share_pct": 0.82,
+      "representatives": [
+        "深圳市东方招标有限公司",
+        "深圳市东海国际招标有限公司"
+      ]
+    }
+  ],
+  "competition_and_clusters": {
+    "sub_industry_hhi": 4464.17,
+    "sub_industry_regime": "高度集聚型(HHI≥2500)",
+    "sub_industry_cr3_pct": 88.46,
+    "spatial_district_hhi": 1178.68,
+    "spatial_gini": 0.4751,
+    "spatial_cr3_pct": 51.02,
+    "regional_clusters": [
+      {
+        "district": "龙岗区",
+        "count": 11,
+        "share_pct": 22.45,
+        "dominant_chain": "待核验环节(BOT)",
+        "top_scenarios": [
+          "无人机制造与系统集成",
+          "通航飞行与空域服务"
+        ],
+        "representatives": [
+          "全球鹰（深圳）无人机有限公司",
+          "腾云航空科技(深圳)有限公司",
+          "深圳天鹰兄弟无人机创新有限公司"
+        ],
+        "functional_role": "综合型产业集聚区"
+      },
+      {
+        "district": "南山区",
+        "count": 9,
+        "share_pct": 18.37,
+        "dominant_chain": "待核验环节(BOT)",
+        "top_scenarios": [
+          "无人机制造与系统集成",
+          "飞控与动力核心配套"
+        ],
+        "representatives": [
+          "深圳市中天控航空科技有限公司",
+          "深圳卓翼无人机技术有限公司",
+          "深圳通航国际飞机工业集团有限公司"
+        ],
+        "functional_role": "综合型产业集聚区"
+      },
+      {
+        "district": "福田区",
+        "count": 5,
+        "share_pct": 10.2,
+        "dominant_chain": "中游",
+        "top_scenarios": [
+          "载人交通与eVTOL出行",
+          "航拍测绘与地理信息"
+        ],
+        "representatives": [
+          "深圳赛广航拍设备有限公司",
+          "深圳市英武智能科技有限公司",
+          "英武智能是深圳市英武智能科技有限公司"
+        ],
+        "functional_role": "整机集成与规模化制造承载区"
+      },
+      {
+        "district": "现代服务业园区",
+        "count": 5,
+        "share_pct": 10.2,
+        "dominant_chain": "待核验环节(BOT)",
+        "top_scenarios": [
+          "无人机制造与系统集成",
+          "智能制造与自动化产线"
+        ],
+        "representatives": [
+          "深圳市盛禾无人飞机科技有限公司",
+          "深圳富联智能制造产业创新中心有限公司",
+          "深圳高端无人机有限公司"
+        ],
+        "functional_role": "综合型产业集聚区"
+      },
+      {
+        "district": "龙华区",
+        "count": 3,
+        "share_pct": 6.12,
+        "dominant_chain": "待核验环节(BOT)",
+        "top_scenarios": [
+          "飞控与动力核心配套",
+          "无人机制造与系统集成"
+        ],
+        "representatives": [
+          "深圳市天翼恒科技有限公司",
+          "深圳市九亿通航电子设备科技有限公司",
+          "深圳蓝大宏宙航空科技有限公司"
+        ],
+        "functional_role": "综合型产业集聚区"
+      },
+      {
+        "district": "光明区",
+        "count": 2,
+        "share_pct": 4.08,
+        "dominant_chain": "下游",
+        "top_scenarios": [
+          "检验检测与适航认证",
+          "无人机制造与系统集成"
+        ],
+        "representatives": [
+          "深圳市翼安智控科技有限公司",
+          "深圳中科大智无人机技术有限公司"
+        ],
+        "functional_role": "场景应用示范与运营服务集聚区"
+      },
+      {
+        "district": "[多源冲突:福田区 / 南山区]",
+        "count": 2,
+        "share_pct": 4.08,
+        "dominant_chain": "待核验环节(BOT)",
+        "top_scenarios": [
+          "无人机制造与系统集成"
+        ],
+        "representatives": [
+          "深圳市江机实业有限公司",
+          "深圳鹏翔云飞智能航空科技有限公司"
+        ],
+        "functional_role": "综合型产业集聚区"
+      },
+      {
+        "district": "宝安区",
+        "count": 2,
+        "share_pct": 4.08,
+        "dominant_chain": "待核验环节(BOT)",
+        "top_scenarios": [
+          "飞控与动力核心配套",
+          "航拍测绘与地理信息"
+        ],
+        "representatives": [
+          "深圳市飞控自动化设备有限公司",
+          "深圳鹰眼航拍科技有限公司"
+        ],
+        "functional_role": "综合型产业集聚区"
+      }
+    ]
+  },
+  "benchmark_cases": [
+    {
+      "name": "深圳市艾飞智控科技有限公司",
+      "overall_state": "T",
+      "confidence": 0.56,
+      "verification_tier": "deep",
+      "chain_tier": "上游",
+      "sub_industry": "关键元器件与核心部件",
+      "application_scenario": "飞控与动力核心配套",
+      "district": "南山区",
+      "size_class": "unknown",
+      "core_tech": "公司在南京、西安设有研发中心，并设立了南京分公司和西安分公司。 截至2025年，公司拥有多项软件著作权和“一种飞控机串口板卡”等专利。 2026年，公司获评“2025中国低空经济标杆企业”。",
+      "badges": "高新技术企业 / 高新技术企业",
+      "source_urls": [
+        "https://aiqicha.baidu.com/company_comment_48342866696426",
+        "https://baike.baidu.com/item/深圳市艾飞智控科技有限公司/64950434"
+      ]
+    },
+    {
+      "name": "深圳天鹰兄弟无人机创新有限公司",
+      "overall_state": "T",
+      "confidence": 0.582,
+      "verification_tier": "light",
+      "chain_tier": "中游",
+      "sub_industry": "低空经济与无人机",
+      "application_scenario": "无人机制造与系统集成",
+      "district": "龙岗区",
+      "size_class": "micro",
+      "core_tech": "深圳天鹰兄弟无人机创新有限公司成立于2015年12月25日，在深圳市市场监督管理局登记成立，法定代表人李才圣，总部位于深圳市龙岗区，注册资本119.8454万元，系国家高新技术企业。",
+      "badges": "国家高新技术企业、专精特新 / 国家高新技术企业、专精特新 / 8项",
+      "source_urls": [
+        "https://www.111uav.com/",
+        "https://baike.baidu.com/item/深圳天鹰兄弟无人机创新有限公司/19820178"
+      ]
+    },
+    {
+      "name": "全球鹰（深圳）无人机有限公司",
+      "overall_state": "T",
+      "confidence": 0.547,
+      "verification_tier": "light",
+      "chain_tier": "中游",
+      "sub_industry": "低空经济与无人机",
+      "application_scenario": "无人机培训与考证",
+      "district": "龙岗区",
+      "size_class": "unknown",
+      "core_tech": "<全球鹰（深圳）无人机有限公司创立于2015年，位于“国家级科技企业孵化器”“深圳市孔雀计划产业园”一深圳市龙岗区中海信创业园，是一家专业从事无人机信息化系统平台研发、无人机低空智能防务系统研究、无人机低空巡检服务、无人机执照培训 ...",
+      "badges": "国家高新技术企业、专精特新 / 国家高新技术企业、专精特新",
+      "source_urls": [
+        "http://www.gluav.cn/index.php?catid=7",
+        "https://www.zhipin.com/companys/5798997b3dc59d301nR409y1GA~~.html"
+      ]
+    },
+    {
+      "name": "深圳市通航航空服务有限公司",
+      "overall_state": "T",
+      "confidence": 0.498,
+      "verification_tier": "light",
+      "chain_tier": "中游",
+      "sub_industry": "低空经济与无人机",
+      "application_scenario": "通航飞行与空域服务",
+      "district": "龙岗区",
+      "size_class": "micro",
+      "core_tech": "深圳市通航航空服务有限公司成立于2013年06月07日，位于深圳市龙岗区坂田街道坂田社区长发中路南一巷8号701，目前处于开业状态，经营范围包括一般经营项目是：航空器及航空零部件的销售和租赁；航空器材、工具的销售和销售代理；航空教学设备研发、销售 ...",
+      "badges": "",
+      "source_urls": [
+        "https://www.cbi360.net/hhb/sg_2268887/",
+        "https://www.qcc.com/firm/641648834b8e21882d29ffea7f4f1f8c.html"
+      ]
+    },
+    {
+      "name": "深圳市飞控科技有限公司",
+      "overall_state": "TOP",
+      "confidence": 0.523,
+      "verification_tier": "light",
+      "chain_tier": "上游",
+      "sub_industry": "关键元器件与核心部件",
+      "application_scenario": "飞控与动力核心配套",
+      "district": "[多源冲突:宝安区 / 坪山区]",
+      "size_class": "micro",
+      "core_tech": "Dec 7, 2026 · 深圳市飞控科技有限公司成立于2018年07月30日，注册地位于深圳市坪山区坑梓街道金沙社区梓横西路110号创意写字楼3栋904，法定代表人为颜文桂。 经营范围包括一般经营项目是：电子产品的研发与销售，经营国内贸易。 ，许可经营项目是",
+      "badges": "",
+      "source_urls": [
+        "https://www.zhipin.com/gongsis/74aab254d06390d3i3V-3tm0FlRYxw~~.html",
+        "http://c.gongkong.com/PhoneVersion/companyInfo?cid=52165"
+      ]
+    },
+    {
+      "name": "深圳市翼安智控科技有限公司",
+      "overall_state": "BOT",
+      "confidence": 0.4,
+      "verification_tier": "light",
+      "chain_tier": "下游",
+      "sub_industry": "检验检测与认证服务",
+      "application_scenario": "检验检测与适航认证",
+      "district": "光明区",
+      "size_class": "unknown",
+      "core_tech": "深圳市翼安智控科技有限公司汇聚材料设计，无人机系统设计、结构设计电子电路研发、飞控算法等领域的顶尖专家，为技术创新提供核心智力支持。 公司拥有数项核心专利，遵循ASTM F3322-22和MH/T 6140-2026标准，通过北航可靠性CNAS实验威机构检测。",
+      "badges": "",
+      "source_urls": [
+        "http://yianzhikong.com/",
+        "https://aiqicha.baidu.com/company_detail_61959989213537"
+      ]
+    },
+    {
+      "name": "深圳卓翼无人机技术有限公司",
+      "overall_state": "T",
+      "confidence": 0.484,
+      "verification_tier": "light",
+      "chain_tier": "中游",
+      "sub_industry": "低空经济与无人机",
+      "application_scenario": "无人机制造与系统集成",
+      "district": "南山区",
+      "size_class": "micro",
+      "core_tech": "企业 名称 深圳 卓翼无人机技术 有限 公司. 企业 类型 有限 责任公司 营业期限 2016-01-13 至 5000-01-01 纳税人资质 - 人员规模 少于50人 参保 人数 2.附近 企业 经营范围 一般经营项目是:民用无人驾驶飞... www.qc",
+      "badges": "",
+      "source_urls": [
+        "https://www.qcc.com/firm/7f0b34dd4e94f6c8972b9b1f28144cc5.html",
+        "https://www.bidizhaobiao.com/gongsi_267519282208399360.html"
+      ]
+    },
+    {
+      "name": "深圳快乐飞无人机科技有限公司",
+      "overall_state": "T",
+      "confidence": 0.484,
+      "verification_tier": "light",
+      "chain_tier": "待核验环节(BOT)",
+      "sub_industry": "低空经济与无人机",
+      "application_scenario": "无人机制造与系统集成",
+      "district": "龙岗区",
+      "size_class": "micro",
+      "core_tech": "待补充核验",
+      "badges": "",
+      "source_urls": [
+        "https://www.qcc.com/cassets/d44f4cdcd79a73377711db8086938922.html",
+        "https://aiqicha.baidu.com/company_detail_54815707298243"
+      ]
+    }
+  ],
+  "pain_point_chains": [
+    {
+      "title": "痛点一：产业链上下游结构失衡与核心环节卡位缺口",
+      "cause": "核心元器件/底层芯片与适航级精密传感技术门槛高、研发周期长，而整机组装与系统集成更易借助既有机电供应链快速落地。",
+      "mechanism": "本地产业资源优先向中游制造与整机集成聚拢，造成上游核心环节本地配套密度偏低、关键子系统议价权外流。",
+      "evidence": "实测已核链条中上游仅 3 家（13.04%），中游达 19 家（82.61%），下游 0 家（0.0%），触发「上游核心部件占比偏低（存在强链补链缺口）」。",
+      "lever": "围绕头部中游整机厂采购清单，以“链主+上游专精特新”定向强链补链，降低关键部组件跨区断供风险。"
+    },
+    {
+      "title": "痛点二：垂直应用场景成熟度冷热不均，长尾场景商业闭环待验证",
+      "cause": "传统制造/安防类硬件交付模式成熟，而高附加值运营服务（低空物流、载人出行、跨行业智能化运营）强依赖空域/行业监管与基础设施协同。",
+      "mechanism": "资金与人才高度集中于少数成熟场景，大量跨界中小微企业停留在试飞/试点阶段，尚未沉淀规模化高频订单。",
+      "evidence": "场景矩阵显示细分赛道 CR3=88.46%、HHI=4464.17；前三大场景为 无人机制造与系统集成(44家)、飞控与动力核心配套(18家)、储能与绿色能源(7家)，但仍有 143 家主体具体商业场景尚不明晰（BOT）。",
+      "lever": "由地方政府开放公共治理/巡检/物流示范采购场景，推动企业从“一次性硬件销售”转向“平台+运营订阅”。"
+    },
+    {
+      "title": "痛点三：中小微与“专精特新”主体公网数字足迹碎片化与信源冲突",
+      "cause": "非上市中小微企业极少在公开官网系统披露年报、股权、注册地变更及司法涉诉信息，且第三方聚合页更新滞后。",
+      "mechanism": "传统单源爬虫极易将缺失值误判为“正常”或盲目归入单一区县，掩盖企业实际经营地与注册地分离、跨区迁移等真实状态。",
+      "evidence": "本库 245 家实测样本中，共有 13 家触发多源地址/工商字段冲突（TOP），单源未穿透字段维持 BOT 占 92.24%。",
+      "lever": "保持 Belnap 四值不幻觉口径：单点扶持前要求提供加盖公章最新执照核验，并以默认 15 天自动重爬跟踪官网与政务公示更新。"
+    },
+    {
+      "title": "痛点四：合规监管与风控预警前置不足的潜在供应链传导",
+      "cause": "新兴赛道补贴与招投标扩张期间，部分企业存在跨界突击注册、司法执行或资质不匹配却同时中标周边项目的隐患。",
+      "mechanism": "若招投标/准入环节未联动公开司法文书与多源工商校验，单点风险企业可能沿共享招投标与关联网络外溢至核心供应链。",
+      "evidence": "图谱已识别风险预警主体 0 家（F=0.0%）及 98 个区县/招标/专利/风险共享节点。",
+      "lever": "采购与招商评审嵌入异构图谱二度邻接风控排查，对 TOP 冲突与 F 风险主体分级实施复核或一票警示。"
+    }
+  ],
+  "trend_outlook": [
+    {
+      "theme": "趋势一：AI Native 与具身/自主决策算法全面嵌入产业中游与软件底座",
+      "signal": "2025–2026 年领先硬件厂商加速将端侧视觉大模型、自主导航/调度 Agent 与数字孪生平台融入传统机电装备，推动软件与算法在单机价值量占比持续抬升。",
+      "anchoring": "可重点追踪图谱中上游/中游涉及核心技术关键词（无人机、低空经济、无人机制造与系统集成、无人机培训与考证）的 245 家在库企业技术迭代动向。"
+    },
+    {
+      "theme": "趋势二：商业模式从“单一设备交付”转向“场景化解决方案 + 运营服务”",
+      "signal": "随中游制造竞争加剧，纯硬件毛利承压，头部主体与垂直专精企业正加速向下游巡检服务、运维培训、低空物流与行业SaaS托管延伸。",
+      "anchoring": "重点观察已布局 无人机制造与系统集成(44家)、飞控与动力核心配套(18家)、储能与绿色能源(7家) 的核心企业中标结构与长期服务合同占比变化。"
+    },
+    {
+      "theme": "趋势三：格局分化加速，“专精特新中小微”凭借单点核心部件卡位突围",
+      "signal": "在政策资源向优质标的集中背景下，具备核心工艺、发明专利或入库“专精特新/科技型中小企业”的隐形冠军更易获得供应链链主与资本双重溢价。",
+      "anchoring": "利用图谱 4 层本体筛选具备强印证（T）或高置信资质的微/小型创新主体（当前推断中小微 32 家），建立定向跟踪池。"
+    },
+    {
+      "theme": "趋势四：适航/合规标准刚性化与绿色安全出海门槛抬升",
+      "signal": "政务采购补贴审查、行业准入标准及海外合规要求持续趋严，具备完整信用背书、零重大司法风险（F=0）且信息透明一致的主体将赢得更高准入优先级。",
+      "anchoring": "结合 13 条已捕获公网政策/智库参考线索与每 15.0 天自动重爬机制持续校准主体合规动态。"
+    }
+  ],
+  "action_agenda": {
+    "ToG 政府与园区招商": [
+      "对照本库上游缺口（3 家 / 13.04%）开展定向强链补链招商，优先对接图谱中具备关键核心部件技术储备的 T 类企业。",
+      "针对多源地址冲突（TOP=13 家），在补贴兑现与专精特新复核前调取登记原件核实实际研发/生产经营地，防止跨区空挂。",
+      "依托空间集群分布（龙岗区(22.45%)、南山区(18.37%)、福田区(10.2%)），避免各区同质化重复建园，按「综合型产业集聚区」错位布局公共试验与测试基础设施。"
+    ],
+    "ToB 产业链企业与商业拓展": [
+      "优先围绕 无人机制造与系统集成(44家)、飞控与动力核心配套(18家)、储能与绿色能源(7家) 等高频落地场景切入中游整机与系统集成供应商清单，避开低门槛纯组装红海竞争。",
+      "将本报告中 2.45% 强印证企业作为首批可信合作/客户拓客白名单，对 0 家 F 风险预警主体设置授信/预付款拦截。"
+    ],
+    "投研与供应链风控部门": [
+      "对 13 家字段级 TOP 冲突企业，重点复核注册资本、所属区县及成立时间差异，消除隐蔽关联方或迁址盲区。",
+      "跟踪 2020 年后新设且拥有专利/政务荣誉的专精中小微标的，结合每半个月自动重爬观察其中标与资质跃迁斜率。"
+    ],
+    "高校与社科/哲学/经管实证团队": [
+      "直接复用导出的 `graph_data.json`、CSV 台账与 `query_log.jsonl`，将 HHI、CR3、空间 Gini 与 Belnap 四值置信状态作为实证计量控制变量，并在论文中严格附带覆盖偏差声明。"
+    ]
+  },
+  "data_boundary": {
+    "total_companies": 245,
+    "deep_verified": 60,
+    "light_verified": 185,
+    "unknown_tier": 0,
+    "verified_t_pct": 2.45,
+    "bot_pct": 92.24,
+    "top_pct": 5.31,
+    "risk_f_pct": 0.0,
+    "auto_refresh_days": 15.0,
+    "next_refresh_str": "2026-12-31 18:47",
+    "coverage_statement": "本研报所有企业名单、数值统计与案例画像均来源于当前作用域实测入库数据及公开合规互联网信源，未购买或调用任何商业征信付费接口（qcc/tianyancha）；单源或未披露字段严格维持 BOT（未知），企业规模与部分环节/场景包含可溯源的规则推断。宏观市场总规模（TAM/CAGR）未经公开研报明确原文印证时概不虚构。"
+  }
+}

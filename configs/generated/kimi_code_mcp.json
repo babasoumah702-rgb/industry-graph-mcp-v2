@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "industry-graph": {
+      "command": "C:\\Users\\LYRX\\Desktop\\Huawei_ICT_EvoAsset_Workspace\\industry_graph_mcp_v2\\.venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "industry_graph_mcp"
+      ],
+      "env": {
+        "INDUSTRY_GRAPH_MCP_HOME": "D:\\industry-graph-mcp"
+      },
+      "transport": "stdio"
+    }
+  }
+}

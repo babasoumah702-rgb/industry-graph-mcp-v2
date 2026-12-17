@@ -1,0 +1,134 @@
+{
+  "python_executable": "C:\\Users\\LYRX\\Desktop\\Huawei_ICT_EvoAsset_Workspace\\industry_graph_mcp_v2\\.venv\\Scripts\\python.exe",
+  "INDUSTRY_GRAPH_MCP_HOME": "D:\\industry-graph-mcp",
+  "clients": {
+    "codex": {
+      "config_file": "~/.codex/config.toml",
+      "cli_command": "codex mcp add industry-graph --env INDUSTRY_GRAPH_MCP_HOME=\"D:\\industry-graph-mcp\" -- \"C:\\Users\\LYRX\\Desktop\\Huawei_ICT_EvoAsset_Workspace\\industry_graph_mcp_v2\\.venv\\Scripts\\python.exe\" -m industry_graph_mcp",
+      "toml_snippet": "[mcp_servers.industry-graph]\ncommand = \"C:\\\\Users\\\\LYRX\\\\Desktop\\\\Huawei_ICT_EvoAsset_Workspace\\\\industry_graph_mcp_v2\\\\.venv\\\\Scripts\\\\python.exe\"\nargs = [\"-m\", \"industry_graph_mcp\"]\nenv = { INDUSTRY_GRAPH_MCP_HOME = \"D:\\\\industry-graph-mcp\" }\nstartup_timeout_sec = 30\ntool_timeout_sec = 300\nenabled = true\n"
+    },
+    "kimi_code": {
+      "config_file": "~/.kimi-code/mcp.json",
+      "cli_command": "kimi mcp add --transport stdio industry-graph -- \"C:\\Users\\LYRX\\Desktop\\Huawei_ICT_EvoAsset_Workspace\\industry_graph_mcp_v2\\.venv\\Scripts\\python.exe\" -m industry_graph_mcp",
+      "json_snippet": {
+        "mcpServers": {
+          "industry-graph": {
+            "command": "C:\\Users\\LYRX\\Desktop\\Huawei_ICT_EvoAsset_Workspace\\industry_graph_mcp_v2\\.venv\\Scripts\\python.exe",
+            "args": [
+              "-m",
+              "industry_graph_mcp"
+            ],
+            "env": {
+              "INDUSTRY_GRAPH_MCP_HOME": "D:\\industry-graph-mcp"
+            },
+            "transport": "stdio"
+          }
+        }
+      }
+    },
+    "doubao_desktop": {
+      "config_file": "桌面端连接器 / MCP 插件管理手动导入",
+      "json_snippet": {
+        "mcpServers": {
+          "industry-graph": {
+            "command": "C:\\Users\\LYRX\\Desktop\\Huawei_ICT_EvoAsset_Workspace\\industry_graph_mcp_v2\\.venv\\Scripts\\python.exe",
+            "args": [
+              "-m",
+              "industry_graph_mcp"
+            ],
+            "env": {
+              "INDUSTRY_GRAPH_MCP_HOME": "D:\\industry-graph-mcp"
+            },
+            "disabled": false
+          }
+        }
+      }
+    },
+    "kimi_desktop": {
+      "config_file": "桌面端插件入口（若无入口请使用 Kimi Code）",
+      "json_snippet": {
+        "mcpServers": {
+          "industry-graph": {
+            "command": "C:\\Users\\LYRX\\Desktop\\Huawei_ICT_EvoAsset_Workspace\\industry_graph_mcp_v2\\.venv\\Scripts\\python.exe",
+            "args": [
+              "-m",
+              "industry_graph_mcp"
+            ],
+            "env": {
+              "INDUSTRY_GRAPH_MCP_HOME": "D:\\industry-graph-mcp"
+            },
+            "transport": "stdio"
+          }
+        }
+      }
+    },
+    "claude_desktop": {
+      "config_file": "%APPDATA%\\Claude\\claude_desktop_config.json",
+      "json_snippet": {
+        "mcpServers": {
+          "industry-graph": {
+            "command": "C:\\Users\\LYRX\\Desktop\\Huawei_ICT_EvoAsset_Workspace\\industry_graph_mcp_v2\\.venv\\Scripts\\python.exe",
+            "args": [
+              "-m",
+              "industry_graph_mcp"
+            ],
+            "env": {
+              "INDUSTRY_GRAPH_MCP_HOME": "D:\\industry-graph-mcp"
+            }
+          }
+        }
+      }
+    },
+    "cursor": {
+      "config_file": "~/.cursor/mcp.json",
+      "json_snippet": {
+        "mcpServers": {
+          "industry-graph": {
+            "command": "C:\\Users\\LYRX\\Desktop\\Huawei_ICT_EvoAsset_Workspace\\industry_graph_mcp_v2\\.venv\\Scripts\\python.exe",
+            "args": [
+              "-m",
+              "industry_graph_mcp"
+            ],
+            "env": {
+              "INDUSTRY_GRAPH_MCP_HOME": "D:\\industry-graph-mcp"
+            }
+          }
+        }
+      }
+    },
+    "workbuddy": {
+      "config_file": "WorkBuddy MCP 配置面板",
+      "json_snippet": {
+        "mcpServers": {
+          "industry-graph": {
+            "command": "C:\\Users\\LYRX\\Desktop\\Huawei_ICT_EvoAsset_Workspace\\industry_graph_mcp_v2\\.venv\\Scripts\\python.exe",
+            "args": [
+              "-m",
+              "industry_graph_mcp"
+            ],
+            "env": {
+              "INDUSTRY_GRAPH_MCP_HOME": "D:\\industry-graph-mcp"
+            }
+          }
+        }
+      }
+    },
+    "antigravity": {
+      "config_file": "Antigravity MCP Servers 配置",
+      "json_snippet": {
+        "mcpServers": {
+          "industry-graph": {
+            "command": "C:\\Users\\LYRX\\Desktop\\Huawei_ICT_EvoAsset_Workspace\\industry_graph_mcp_v2\\.venv\\Scripts\\python.exe",
+            "args": [
+              "-m",
+              "industry_graph_mcp"
+            ],
+            "env": {
+              "INDUSTRY_GRAPH_MCP_HOME": "D:\\industry-graph-mcp"
+            }
+          }
+        }
+      }
+    }
+  }
+}

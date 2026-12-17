@@ -1,0 +1,31 @@
+# Python & environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Secrets & keys
+.env
+.env.*
+*.pem
+*.key
+*.secret
+
+# Local databases & large archives
+*.db
+*.sqlite
+*.sqlite3
+*.zip
+release_bundle/
+demo_outputs/
+demo_outputs_live_sz/
+.licenses/
+
+# IDE / OS noise
+.DS_Store
+Thumbs.db
