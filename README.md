@@ -14,11 +14,13 @@
    - **Light → Deep 分层核验**：先以 1 次查询低成本全覆盖发现候选，再按 `core > related`、缺口优先与中小微优先挑选 Top-K 执行 4 智能体并发深核验。
 2. **Belnap 四值证据账本与确定性防伪**：
    - `evidence_ledger` 逐字段留痕断言值、来源权重、摘录与 URL；GB 32100-2015 第 18 位校验位防伪；单源诚实保留 `BOT`、风险实证标 `F`、多源冲突标 `TOP` 并保留双方原文。
-3. **主模型检索与核验能力强化（三层体系）**：
-   - **Layer 1 协议原生引导**：5 套 `@mcp.prompt()` 工作流、7 项 `@mcp.resource()` 策略与收益手册、带 `ToolAnnotations` 与 `followup_hints` 的工具体系；
-   - **Layer 2 UCB1 在线学习**：`SearchPolicyMemory` 持久记录模板历史产出并支持 `record_search_feedback`；
-   - **Layer 3 离线训练轨迹导出**：`export_retrieval_training_data` 一键导出 SFT / DPO / RLVR JSONL，配合确定性奖励函数 `score_query_plan`（详见 [`docs/HOST_MODEL_TRAINING.md`](docs/HOST_MODEL_TRAINING.md)）。
-4. **跨客户端开箱即用（本地 `stdio` 优先 + 网页端 Streamable-HTTP 增值）**：
+3. **多社区星团可视化、9 章产业洞察研报与 15 天自动保鲜**：
+   - 四级产业本体（`ScopeRoot → 上/中/下游 → 细分领域 → 应用场景 → 企业 → 共享实体`），以纯白底多社区星团力导向图谱呈现，内嵌浅色交互看板（[nexus_dashboard.html](demo_outputs_live_sz_smb/nexus_dashboard.html)）；
+   - 收官自动产出 9 章机构级《产业深度洞察研报》（[REPORT_Industry_Insight_产业深度研报.md](demo_outputs_live_sz_smb/REPORT_Industry_Insight_产业深度研报.md)）与 4 张高清实证图；支持默认 **15 天（半个月）可配置自动重爬**。
+4. **宿主模型检索与核验能力强化（三层闭环：33 Tools · 11 Resources · 6 Prompts）**：
+   - **L1 协议原生与 UCB1 在线进化**：6 套 `@mcp.prompt()` 工作流、11 项 `@mcp.resource()` 策略与收益手册、`SearchPolicyMemory` 在线更新；
+   - **L2/L3 轨迹导出与一键训练桥接**：`export_retrieval_training_data` + `prepare_host_model_training` / `submit_cloud_finetune_job`，按 `tenant_id` 隔离生成 `LLaMA-Factory LoRA`、`Unsloth GRPO` 与云端微调工程包（详见 [`PRODUCT_SPEC_产品全流程说明文档.md`](PRODUCT_SPEC_产品全流程说明文档.md)）。
+5. **跨客户端开箱即用（本地 `stdio` 优先 + 网页端 Streamable-HTTP 增值）**：
    - 提供 Codex Desktop/CLI、Kimi Code、豆包桌面端/工作版、Claude Desktop、Cursor、WorkBuddy、Antigravity 全套即用配置包（详见 [`configs/README.md`](configs/README.md)）；
    - 另附带可选 Bearer 鉴权的 Streamable-HTTP 服务模式，可用于 ChatGPT 网页端等远程连接场景。
 
@@ -42,6 +44,8 @@ cd industry_graph_mcp_v2
 
 ## 核心文档导航
 
+- **新人 10 分钟入组上手指南**：[`docs/ONBOARDING_新人上手指南.md`](docs/ONBOARDING_新人上手指南.md)
+- **完整产品全流程说明与商业技术白皮书**：[`PRODUCT_SPEC_产品全流程说明文档.md`](PRODUCT_SPEC_产品全流程说明文档.md)
 - 公网检索与反爬断路架构：[`docs/SEARCH_ARCHITECTURE.md`](docs/SEARCH_ARCHITECTURE.md)
 - 主模型三层训练与引导配方：[`docs/HOST_MODEL_TRAINING.md`](docs/HOST_MODEL_TRAINING.md)
 - 各客户端接入指南与实测矩阵：[`configs/README.md`](configs/README.md)
